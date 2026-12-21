@@ -421,14 +421,71 @@ input { min-width: 0; }
 .pickopt:hover { background: var(--sage-light); }
 .pickopt.pend { border-color: #d97706; color: #b45309; }
 
-.chgrow { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px dashed rgba(255,255,255,0.14); flex-wrap: wrap; }
-.chgrow .cn { min-width: 58px; font-weight: 750; color: #fff; }
-.chgrow .cdue { font-size: 12px; color: var(--ice-sub); min-width: 88px; }
-.chgrow .cpaid { width: 92px; background: var(--ice-input); border: 1px solid var(--ice-line); border-radius: 8px; padding: 6px 9px; color: #fff; font-size: 13px; outline: none; }
-.chgrow .cdiff { font-size: 12px; font-weight: 750; }
-.chgrow .cdiff.pos { color: #7ef2be; }
-.chgrow .cdiff.neg { color: #ff8e8e; }
-.chgrow.tot { border-bottom: none; font-weight: 800; padding-top: 12px; }
+#chgpanel { max-width: 900px; max-height: 88vh; }
+#chgpanel .histbody { padding: 12px 18px calc(20px + env(safe-area-inset-bottom)); }
+.chg-head-actions { display: flex; align-items: center; gap: 8px; }
+.chg-new { padding: 6px 10px; border: 1px solid var(--ice-line); border-radius: 9px; background: var(--ice-panel2); color: var(--ice-text); font-size: 12px; font-weight: 750; }
+.chg-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.chg-stat { min-width: 0; padding: 8px 10px; border: 1px solid var(--ice-line); border-radius: 10px; background: var(--ice-panel); }
+.chg-stat span { display: block; color: var(--ice-sub); font-size: 11px; font-weight: 700; }
+.chg-stat b { display: block; margin-top: 2px; color: var(--ice-text); font-size: 15px; }
+.chg-stat .success { color: var(--ice-green); }
+.chg-stat .danger { color: var(--ice-red); }
+.chg-stat .warning { color: var(--glow-orange); }
+.chg-butler { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--ice-line); border-radius: 10px; background: var(--ice-panel); font-size: 12px; }
+.chg-butler label { display: flex; align-items: center; gap: 7px; color: var(--ice-sub); font-weight: 750; white-space: nowrap; }
+.chg-butler select { max-width: 160px; padding: 5px 8px; border: 1px solid var(--ice-line); border-radius: 8px; background: var(--ice-input); color: var(--ice-text); }
+.chg-ledger { flex: 1; min-width: 220px; color: var(--ice-sub); line-height: 1.55; }
+.chg-ledger b { color: var(--glow-orange); }
+.chg-ledger .success { color: var(--ice-green); }
+.chg-ledger .danger { color: var(--ice-red); }
+.chg-ledger .warning { color: var(--glow-orange); }
+.chg-table-scroll { overflow-x: auto; }
+.chg-grid-head, .chgrow { display: grid; grid-template-columns: minmax(64px, 1.1fr) minmax(78px, 1fr) minmax(82px, 1fr) minmax(86px, 1.1fr) 32px; gap: 6px; align-items: center; min-width: 470px; }
+.chg-grid-head { padding: 0 0 6px; color: var(--ice-sub); font-size: 11px; font-weight: 800; }
+.chgrow { padding: 7px 0; border-top: 1px dashed rgba(255,255,255,0.14); }
+.chgrow .cn { overflow: hidden; color: var(--ice-text); font-size: 13px; font-weight: 750; text-overflow: ellipsis; }
+.chg-due-cell { min-width: 0; }
+.chgrow .cdue-btn { width: 100%; padding: 5px 3px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ice-text); font-size: 13px; font-weight: 800; text-align: left; white-space: nowrap; }
+.chgrow .cdue-btn:hover { border-color: var(--ice-line); background: var(--ice-panel2); }
+.chgrow .cdue-edit { display: none; width: 100%; min-width: 0; padding: 5px 6px; border: 1px solid var(--ice-green); border-radius: 7px; background: var(--ice-input); color: var(--ice-text); font-size: 13px; }
+.chg-due-cell.editing .cdue-btn { display: none; }
+.chg-due-cell.editing .cdue-edit { display: block; }
+.chgrow .cpaid { width: 100%; min-width: 0; padding: 6px; border: 1px solid var(--ice-line); border-radius: 7px; background: var(--ice-input); color: var(--ice-text); font-size: 13px; }
+.chgrow .cdiff { overflow-wrap: anywhere; font-size: 11px; font-weight: 800; }
+.chgrow .cdiff.success { color: var(--ice-green); }
+.chgrow .cdiff.danger { color: var(--ice-red); }
+.chgrow .cdiff.warning { color: var(--glow-orange); }
+.chgrow .cdiff.muted { color: var(--ice-sub); }
+.chgrow .cmore { width: 30px; height: 30px; border: 1px solid var(--ice-line); border-radius: 50%; background: var(--ice-panel); color: var(--ice-sub); font-size: 18px; line-height: 1; }
+.chgrow .cmore:hover { color: var(--ice-text); background: var(--ice-panel2); }
+.chg-details { display: none; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px 12px; padding: 10px 0 3px; margin-top: 4px; border-top: 1px dashed var(--ice-line); }
+.chgrow.open .chg-details { display: grid; }
+.chg-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.chg-field label, .chg-formula { color: var(--ice-sub); font-size: 10.5px; }
+.chg-field b { color: var(--ice-text); font-size: 12px; }
+.chg-adjust-tag { margin-left: 4px; padding: 1px 3px; border: 1px solid var(--glow-orange); border-radius: 4px; color: var(--glow-orange); font-size: 9px; vertical-align: middle; }
+.chg-field input[type="number"], .chg-field input[type="text"] { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--ice-line); border-radius: 7px; background: var(--ice-input); color: var(--ice-text); font-size: 12px; }
+.chg-check { display: flex; align-items: center; gap: 7px; color: var(--ice-sub); font-size: 12px; font-weight: 750; }
+.chg-check input { accent-color: var(--dgreen); }
+.chg-formula { grid-column: 1 / -1; line-height: 1.45; }
+.chg-total { display: grid; grid-template-columns: minmax(64px, 1.1fr) minmax(78px, 1fr) minmax(82px, 1fr) minmax(86px, 1.1fr) 32px; gap: 6px; align-items: center; min-width: 470px; padding: 9px 0 3px; margin-top: 4px; border-top: 1px solid var(--ice-line); color: var(--ice-text); font-size: 11px; font-weight: 800; }
+.chg-note { margin-top: 9px; color: var(--ice-sub); font-size: 10.5px; line-height: 1.45; }
+.chg-copy { width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 10px; background: var(--glow-orange); color: #fff; font-size: 14px; font-weight: 850; }
+.chg-empty { padding: 18px 0; color: var(--ice-sub); text-align: center; font-size: 12px; }
+.chg-warning-tip { padding: 7px 0 0; color: var(--glow-orange); font-size: 11px; }
+.chgrow.is-settled { opacity: .68; }
+.chgrow.is-negative-due .cdue-btn { color: var(--ice-red); }
+.chg-total .success { color: var(--ice-green); }
+.chg-total .danger { color: var(--ice-red); }
+.chg-total .warning { color: var(--glow-orange); }
+@media(max-width:520px) {
+  #chgpanel .histbody { padding-left: 12px; padding-right: 12px; }
+  .chg-overview { gap: 5px; }
+  .chg-stat { padding: 7px 6px; }
+  .chg-stat b { font-size: 13px; }
+  .chg-grid-head, .chgrow, .chg-total { grid-template-columns: minmax(56px, .9fr) minmax(68px, 1fr) minmax(72px, 1fr) minmax(76px, 1.1fr) 28px; gap: 4px; min-width: 420px; }
+}
 
 .hline { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
 .hinfo { flex: 1; min-width: 0; }
@@ -605,7 +662,7 @@ input { min-width: 0; }
 <div class="pickmask" id="pickmask"><div class="pickpanel" id="pickpanel"></div></div>
 <div class="histmask" id="chgmask"></div>
 <div class="histpanel" id="chgpanel">
-  <div class="sh"><h3>🧮 收款找零</h3><button class="x" id="chgx">×</button></div>
+  <div class="sh"><h3>🧮 收款找零</h3><div class="chg-head-actions"><button type="button" class="chg-new" id="newChangeOrder">新建一单</button><button class="x" id="chgx">×</button></div></div>
   <div class="histbody" id="chgbody"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -723,7 +780,7 @@ const DEFAULT_MENU = [
 ]}
 ];
 
-const MENU_KEY='k_menu_v12', ACTUAL_KEY='k_actual', LANG_KEY='k_lang', PAID_KEY='k_paid', EXTRA_FEES_KEY='k_extra_fees_v1';
+const MENU_KEY='k_menu_v12', ACTUAL_KEY='k_actual', LANG_KEY='k_lang', PAID_KEY='k_paid', EXTRA_FEES_KEY='k_extra_fees_v1', CHANGE_SETTLEMENT_KEY='k_change_settlement_v1';
 const PP_KEY='k_pp', INFO_KEY='k_info', AA_KEY='k_aa', HIST_KEY='k_hist', PEOPLE_KEY='k_people', CUR_KEY='k_cur', FEE_KEY='k_fee', REALPRICE_KEY='k_realprice';
 
 let MENU = (()=>{
@@ -744,6 +801,28 @@ let langMode=localStorage.getItem(LANG_KEY)||'zh';
 function saveLang(){ try{ localStorage.setItem(LANG_KEY,langMode); }catch(e){} }
 let paidMap={}; try{ paidMap=JSON.parse(localStorage.getItem(PAID_KEY)||'{}'); }catch(e){ paidMap={}; }
 function savePaid(){ try{ localStorage.setItem(PAID_KEY,JSON.stringify(paidMap)); }catch(e){} }
+let changeSettlement=(()=>{
+  const peopleState=Object.create(null);
+  try{
+    const raw=JSON.parse(localStorage.getItem(CHANGE_SETTLEMENT_KEY)||'{}');
+    if(raw&&raw.people&&typeof raw.people==='object'&&!Array.isArray(raw.people)){
+      Object.keys(raw.people).forEach(name=>{
+        const record=raw.people[name];
+        if(!record||typeof record!=='object') return;
+        const adjustment=Number(record.adjust);
+        peopleState[name]={
+          adjust:Number.isFinite(adjustment)?adjustment:0,
+          note:typeof record.note==='string'?record.note:'',
+          settled:!!record.settled
+        };
+      });
+    }
+    return {people:peopleState,butler:typeof raw.butler==='string'?raw.butler:''};
+  }catch(e){ return {people:peopleState,butler:''}; }
+})();
+function saveChangeSettlement(){
+  try{ localStorage.setItem(CHANGE_SETTLEMENT_KEY,JSON.stringify(changeSettlement)); }catch(e){}
+}
 
 let perPerson={}; try{ perPerson=JSON.parse(localStorage.getItem(PP_KEY)||'{}'); }catch(e){ perPerson={}; }
 let people=[]; try{ people=JSON.parse(localStorage.getItem(PEOPLE_KEY)||'[]'); }catch(e){ people=[]; }
@@ -1825,57 +1904,296 @@ $('changeBtn').onclick=()=>{ renderChange(); $('chgmask').classList.add('on'); $
 $('chgx').onclick=()=>{ $('chgmask').classList.remove('on'); $('chgpanel').classList.remove('on'); };
 $('chgmask').onclick=()=>{ $('chgmask').classList.remove('on'); $('chgpanel').classList.remove('on'); };
 
-function renderChange(){
-  const {rows,total}=splitCalc();
-  let html='';
-  rows.forEach(r=>{
-    const raw=paidMap[r.name];
-    const pv=(raw==null||raw==='')?null:Number(raw);
-    const diff=pv==null?null:pv-r.pay;
-    html+='<div class="chgrow"><span class="cn">'+escHtml(r.name)+'</span><span class="cdue">应付 '+fmt(r.pay)+'</span>'
-      +'<input class="cpaid" data-p="'+escHtml(r.name)+'" type="number" min="0" step="1" placeholder="实收" value="'+(pv==null?'':pv)+'">'
-      +'<span class="cdiff '+(diff==null?'':(diff>=0?'pos':'neg'))+'">'+(diff==null?'未收':(diff>=0?'找他 '+fmt(diff):'还欠 '+fmt(-diff)))+'</span></div>';
-  });
-  const dueT=rows.reduce((s,r)=>s+r.pay,0);
-  const paidT=rows.reduce((s,r)=>s+(Number(paidMap[r.name])||0),0);
-  const dT=paidT-dueT;
-  html+='<div class="chgrow tot"><span class="cn">合计</span><span class="cdue">应收 '+fmt(dueT)+'</span><span class="cdue">实收 '+fmt(paidT)+'</span><span class="cdiff '+(dT>=0?'pos':'neg')+'">'+(dT>=0?'多收 ':'还差 ')+fmt(Math.abs(dT))+'</span></div>';
-  if(Math.abs(total-dueT)>=0.5) html+='<div style="font-size:12px;color:#ffb08c;padding:8px 0">⚠ 订单合计 '+fmt(total)+' 与应收 '+fmt(dueT)+' 有出入（含待分配菜）</div>';
-  html+='<button class="glow-btn" id="copyChange" style="width:100%;margin-top:14px">📋 复制收款记录</button>';
-  $('chgbody').innerHTML=html;
-
-  $('chgbody').querySelectorAll('.cpaid').forEach(inp=>inp.oninput=()=>{
-    paidMap[inp.dataset.p]=inp.value; savePaid();
-    const pv = inp.value==='' ? null : Number(inp.value);
-    const r = rows.find(x => x.name === inp.dataset.p);
-    if(r) {
-      const diffEl = inp.nextElementSibling;
-      if(pv === null) { diffEl.textContent = '未收'; diffEl.className = 'cdiff'; }
-      else {
-        const diff = pv - r.pay;
-        diffEl.textContent = diff >= 0 ? '找他 '+fmt(diff) : '还欠 '+fmt(-diff);
-        diffEl.className = 'cdiff ' + (diff >= 0 ? 'pos' : 'neg');
-      }
-    }
-    const paidT=rows.reduce((s,r)=>s+(Number(paidMap[r.name])||0),0);
-    const dT=paidT-dueT;
-    const totEl = $('chgbody').querySelector('.chgrow.tot');
-    if(totEl) totEl.innerHTML = `<span class="cn">合计</span><span class="cdue">应收 ${fmt(dueT)}</span><span class="cdue">实收 ${fmt(paidT)}</span><span class="cdiff ${dT>=0?'pos':'neg'}">${dT>=0?'多收 ':'还差 '}${fmt(Math.abs(dT))}</span>`;
-  });
-
-  $('copyChange').onclick=()=>{
-    const lines=['【收款记录】'];
-    rows.forEach(r=>{
-      const raw=paidMap[r.name];
-      const pv=(raw==null||raw==='')?null:Number(raw);
-      const has=pv!=null&&!isNaN(pv);
-      const diff=has?pv-r.pay:null;
-      lines.push(r.name+'：应付 ₱'+Math.round(r.pay)+(has?('，实收 ₱'+Math.round(pv)+'，'+(diff>=0?'找他 ₱'+Math.round(diff):'还欠 ₱'+Math.round(-diff))):'，未收'));
-    });
-    lines.push('合计：应收 ₱'+Math.round(dueT)+'，实收 ₱'+Math.round(paidT));
-    copy(lines.join('\n'),'收款记录已复制 ✔');
-  };
+function changeRecord(name){
+  if(!Object.prototype.hasOwnProperty.call(changeSettlement.people,name)){
+    changeSettlement.people[name]={adjust:0,note:'',settled:false};
+  }
+  return changeSettlement.people[name];
 }
+
+function changeNumber(value){
+  const n=Number(value);
+  return Number.isFinite(n)?n:0;
+}
+
+function changeRound(value){
+  return Math.round((changeNumber(value)+Number.EPSILON)*100)/100;
+}
+
+function changeModel(){
+  const sourceRows=splitCalc().rows;
+  return sourceRows.map(r=>{
+    const record=changeRecord(r.name);
+    const originalDue=changeNumber(r.pay);
+    const adjust=changeNumber(record.adjust);
+    const finalDue=changeRound(originalDue+adjust);
+    const rawPaid=paidMap[r.name];
+    const paidNum=(rawPaid==null||rawPaid==='')?null:changeNumber(rawPaid);
+    const balance=changeRound((paidNum==null?0:paidNum)-finalDue);
+    return {name:r.name,originalDue,adjust,finalDue,paidRaw:rawPaid==null?'':rawPaid,paidNum,balance,record};
+  });
+}
+
+function changeLists(rows){
+  const butlerIndex=rows.findIndex(r=>r.name===changeSettlement.butler);
+  const collect=[],refund=[];
+  rows.forEach((r,i)=>{
+    if(i===butlerIndex||r.record.settled) return;
+    if(r.balance < -0.001) collect.push({name:r.name,amount:changeRound(-r.balance)});
+    else if(r.balance > 0.001) refund.push({name:r.name,amount:changeRound(r.balance)});
+  });
+  return {butlerIndex,collect,refund};
+}
+
+function changeStatus(row,isButler,managed){
+  if(row.finalDue < -0.001) return {text:'应付为负',tone:'danger'};
+  if(isButler){
+    let text=row.balance>0.001?'垫付 '+fmt(row.balance)
+      :row.balance<-0.001?'待补 '+fmt(-row.balance):'已平';
+    if(row.record.settled) text='已结清 · '+text;
+    return {text,tone:row.balance<-0.001?'danger':row.balance>0.001?'warning':'success'};
+  }
+  if(row.record.settled) return {text:'已结清',tone:'muted'};
+  if(managed){
+    if(row.balance < -0.001) return {text:'欠总管 '+fmt(-row.balance),tone:'danger'};
+    if(row.balance > 0.001) return {text:'总管找 '+fmt(row.balance),tone:'warning'};
+    return {text:'已结清',tone:'muted'};
+  }
+  if(row.paidNum==null) return {text:'未收',tone:'muted'};
+  if(Math.abs(row.balance)<0.001) return {text:'平',tone:'success'};
+  if(row.balance<0) return {text:'还欠 '+fmt(-row.balance),tone:'danger'};
+  if(row.balance>row.finalDue) return {text:'代付 '+fmt(row.balance),tone:'warning'};
+  return {text:'找他 '+fmt(row.balance),tone:'success'};
+}
+
+function changeFormula(row){
+  const formula=row.paidNum==null
+    ?'实收未填；应收 = 原应付 + 调整额 = '+fmt(row.originalDue)+' + '+fmt(row.adjust)+' = '+fmt(row.finalDue)
+    :'实收 − 调整后应收 = 差额：'+fmt(row.paidNum)+' − '+fmt(row.finalDue)+' = '+(row.balance<0?'−':'')+fmt(Math.abs(row.balance));
+  return row.record.settled&&Math.abs(row.balance)>0.001
+    ?formula+'；已手工结清，差额痕迹保留。'
+    :formula;
+}
+
+function paintChangeRow(row,isButler,managed){
+  const el=[...$('chgRows').querySelectorAll('.chgrow')].find(item=>item.dataset.p===row.name);
+  if(!el) return;
+  const status=changeStatus(row,isButler,managed);
+  const dueButton=el.querySelector('.cdue-btn');
+  const adjustTag=Math.abs(row.adjust)>0.001?'<small class="chg-adjust-tag">已调</small>':'';
+  dueButton.innerHTML=fmt(row.finalDue)+adjustTag;
+  const dueInput=el.querySelector('.cdue-edit');
+  if(document.activeElement!==dueInput) dueInput.value=row.finalDue;
+  const paidInput=el.querySelector('.cpaid');
+  if(document.activeElement!==paidInput) paidInput.value=row.paidRaw;
+  const diff=el.querySelector('.cdiff');
+  diff.textContent=status.text;
+  diff.className='cdiff '+status.tone;
+  el.classList.toggle('is-settled',!!row.record.settled);
+  el.classList.toggle('is-negative-due',row.finalDue < -0.001);
+  el.querySelector('[data-original]').textContent=fmt(row.originalDue);
+  const adjustInput=el.querySelector('[data-field="adjust"]');
+  if(document.activeElement!==adjustInput) adjustInput.value=row.adjust;
+  const noteInput=el.querySelector('[data-field="note"]');
+  if(document.activeElement!==noteInput) noteInput.value=row.record.note||'';
+  el.querySelector('[data-field="settled"]').checked=!!row.record.settled;
+  el.querySelector('.chg-formula').textContent=changeFormula(row);
+}
+
+function paintChangeSummary(rows){
+  const dueTotal=changeRound(rows.reduce((sum,r)=>sum+r.finalDue,0));
+  const paidTotal=changeRound(rows.reduce((sum,r)=>sum+(r.paidNum||0),0));
+  const {butlerIndex,collect,refund}=changeLists(rows);
+  const unsettledNet=changeRound(rows.reduce((sum,r,i)=>sum+(i===butlerIndex||r.record.settled?0:-r.balance),0));
+  const netText=Math.abs(unsettledNet)<0.001?'已平':(unsettledNet>0?'待收 ':'多收 ')+fmt(Math.abs(unsettledNet));
+  const netTone=Math.abs(unsettledNet)<0.001?'success':unsettledNet>0?'danger':'warning';
+  $('chgOverview').innerHTML=
+    '<div class="chg-stat"><span>应收合计</span><b>'+fmt(dueTotal)+'</b></div>'
+    +'<div class="chg-stat"><span>实收合计</span><b>'+fmt(paidTotal)+'</b></div>'
+    +'<div class="chg-stat"><span>未结清净额</span><b class="'+netTone+'">'+netText+'</b></div>';
+
+  const collectTotal=collect.reduce((sum,item)=>sum+item.amount,0);
+  const refundTotal=refund.reduce((sum,item)=>sum+item.amount,0);
+  const collectText=collect.length?collect.map(item=>escHtml(item.name)+' '+fmt(item.amount)).join('、'):'无';
+  const refundText=refund.length?refund.map(item=>escHtml(item.name)+' '+fmt(item.amount)).join('、'):'无';
+  let ledger='<span class="warning">需收 '+fmt(collectTotal)+'：'+collectText+'</span> ｜ <span class="success">需退 '+fmt(refundTotal)+'：'+refundText+'</span>';
+  if(butlerIndex<0){
+    ledger='<span>未指定总管家；</span>'+ledger;
+  }else if(collect.length===0&&refund.length===0){
+    const butler=rows[butlerIndex];
+    const balanceText=butler.balance>0.001?'总管家垫付 '+fmt(butler.balance)
+      :butler.balance<-0.001?'总管家待补 '+fmt(-butler.balance):'总管家已平';
+    ledger='<span class="success">其他人的账已清 · '+escHtml(butler.name)+' '+balanceText+'</span>';
+  }else{
+    const butler=rows[butlerIndex];
+    if(butler.balance>0.001) ledger+=' ｜ '+escHtml(butler.name)+'垫付 '+fmt(butler.balance);
+    else if(butler.balance<-0.001) ledger+=' ｜ '+escHtml(butler.name)+'待补 '+fmt(-butler.balance);
+  }
+  $('chgLedger').innerHTML=ledger;
+
+  const totalTone=Math.abs(unsettledNet)<0.001?'success':unsettledNet>0?'danger':'warning';
+  const total=$('chgTotal');
+  if(total) total.innerHTML='<span>合计</span><span>'+fmt(dueTotal)+'</span><span>'+fmt(paidTotal)+'</span><span class="'+totalTone+'">'+netText+'</span><span></span>';
+}
+
+function updateChangeView(){
+  const rows=changeModel();
+  const butlerIndex=rows.findIndex(r=>r.name===changeSettlement.butler);
+  rows.forEach((row,i)=>paintChangeRow(row,i===butlerIndex,butlerIndex>=0));
+  paintChangeSummary(rows);
+}
+
+function renderChange(){
+  const rows=changeModel();
+  const {rows:splitRows,total:orderTotal}=splitCalc();
+  const allocatedTotal=splitRows.reduce((sum,r)=>sum+changeNumber(r.pay),0);
+  const hasPendingDifference=Math.abs(orderTotal-allocatedTotal)>=0.5;
+  const selected=rows.some(r=>r.name===changeSettlement.butler)?changeSettlement.butler:'';
+  const options='<option value="">未指定</option>'+rows.map(r=>'<option value="'+escHtml(r.name)+'">'+escHtml(r.name)+'</option>').join('');
+  const content=rows.map(r=>'<div class="chgrow" data-p="'+escHtml(r.name)+'">'
+    +'<span class="cn">'+escHtml(r.name)+'</span>'
+    +'<div class="chg-due-cell"><button type="button" class="cdue-btn" title="点击修改应收"></button><input class="cdue-edit" type="number" step="0.01" inputmode="decimal" aria-label="'+escHtml(r.name)+'应收"></div>'
+    +'<input class="cpaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="实收" aria-label="'+escHtml(r.name)+'实收">'
+    +'<span class="cdiff muted"></span><button type="button" class="cmore" aria-label="更多">⋯</button>'
+    +'<div class="chg-details"><div class="chg-field"><label>原应付（来自订单分摊）</label><b data-original></b></div>'
+    +'<div class="chg-field"><label>调整额（正追加 / 负减免）</label><input type="number" step="0.01" inputmode="decimal" data-field="adjust"></div>'
+    +'<div class="chg-field"><label>备注</label><input type="text" data-field="note" placeholder="垫资 / 抵扣 / 减免…"></div>'
+    +'<label class="chg-check"><input type="checkbox" data-field="settled"> 已结清</label>'
+    +'<div class="chg-formula"></div></div></div>').join('');
+  $('chgbody').innerHTML='<div class="chg-overview" id="chgOverview"></div>'
+    +'<div class="chg-butler"><label>总管家<select id="chgButler" aria-label="总管家">'+options+'</select></label><div class="chg-ledger" id="chgLedger"></div></div>'
+    +'<div class="chg-table-scroll"><div class="chg-grid-head"><span>姓名</span><span>应收</span><span>实收</span><span>差额</span><span></span></div>'
+    +'<div id="chgRows">'+(content||'<div class="chg-empty">暂无分账人员</div>')+'</div>'
+    +(content?'<div class="chg-total" id="chgTotal"></div>':'')+'</div>'
+    +(hasPendingDifference?'<div class="chg-warning-tip">⚠ 订单合计 '+fmt(orderTotal)+' 与分摊应收 '+fmt(allocatedTotal)+' 有出入（可能含待分配菜）</div>':'')
+    +'<div class="chg-note">应收可点击原地编辑；原应付只读来自订单分摊。展开 ⋯ 可查看原应付、调整额、备注、结清和公式；手工结清保留差额记录，不会锁定输入。</div>'
+    +'<button type="button" class="chg-copy" id="copyChange">📋 复制收款记录</button>';
+  $('chgButler').value=selected;
+  updateChangeView();
+}
+
+$('chgbody').oninput=e=>{
+  const input=e.target;
+  const row=input.closest('.chgrow');
+  if(!row) return;
+  const name=row.dataset.p;
+  const record=changeRecord(name);
+  if(input.matches('.cpaid')){
+    paidMap[name]=input.value;
+    savePaid();
+  }else if(input.matches('.cdue-edit')){
+    record.adjust=changeRound((input.value===''?0:Number(input.value))-changeModel().find(r=>r.name===name).originalDue);
+    saveChangeSettlement();
+  }else if(input.matches('[data-field="adjust"]')){
+    record.adjust=changeRound(input.value===''?0:Number(input.value));
+    saveChangeSettlement();
+  }else if(input.matches('[data-field="note"]')){
+    record.note=input.value;
+    saveChangeSettlement();
+  }else return;
+  updateChangeView();
+};
+
+$('chgbody').onchange=e=>{
+  if(e.target.matches('#chgButler')){
+    changeSettlement.butler=e.target.value;
+    saveChangeSettlement();
+    renderChange();
+    return;
+  }
+  if(!e.target.matches('[data-field="settled"]')) return;
+  const row=e.target.closest('.chgrow');
+  if(!row) return;
+  const person=changeModel().find(r=>r.name===row.dataset.p);
+  if(!person) return;
+  if(e.target.checked&&Math.abs(person.balance)>0.001&&!confirm('该行差额为 '+(person.balance>0?'多收 ':'欠款 ')+fmt(Math.abs(person.balance))+'。确认手工标记已结清？差额会保留。')){
+    e.target.checked=false;
+    return;
+  }
+  changeRecord(row.dataset.p).settled=e.target.checked;
+  saveChangeSettlement();
+  updateChangeView();
+};
+
+$('chgbody').onclick=e=>{
+  const dueButton=e.target.closest('.cdue-btn');
+  if(dueButton){
+    const cell=dueButton.closest('.chg-due-cell');
+    const input=cell.querySelector('.cdue-edit');
+    cell.classList.add('editing');
+    input.value=changeModel().find(r=>r.name===dueButton.closest('.chgrow').dataset.p).finalDue;
+    input.focus(); input.select();
+    return;
+  }
+  const more=e.target.closest('.cmore');
+  if(more){
+    const row=more.closest('.chgrow');
+    const open=!row.classList.contains('open');
+    $('chgRows').querySelectorAll('.chgrow.open').forEach(item=>item.classList.remove('open'));
+    row.classList.toggle('open',open);
+    return;
+  }
+  if(e.target.closest('#copyChange')){
+    const rows=changeModel();
+    const {butlerIndex,collect,refund}=changeLists(rows);
+    const dueTotal=changeRound(rows.reduce((sum,r)=>sum+r.finalDue,0));
+    const paidTotal=changeRound(rows.reduce((sum,r)=>sum+(r.paidNum||0),0));
+    const unsettledNet=changeRound(rows.reduce((sum,r,i)=>sum+(i===butlerIndex||r.record.settled?0:-r.balance),0));
+    const collectTotal=changeRound(collect.reduce((sum,item)=>sum+item.amount,0));
+    const refundTotal=changeRound(refund.reduce((sum,item)=>sum+item.amount,0));
+    const lines=['【收款记录】','总管家：'+(butlerIndex<0?'未指定':rows[butlerIndex].name)];
+    lines.push('需收：'+(collect.length?collect.map(item=>item.name+' '+fmt(item.amount)).join('、'):'无')+'（合计 '+fmt(collectTotal)+'）');
+    lines.push('需退：'+(refund.length?refund.map(item=>item.name+' '+fmt(item.amount)).join('、'):'无')+'（合计 '+fmt(refundTotal)+'）');
+    if(butlerIndex>=0&&collect.length===0&&refund.length===0){
+      const butler=rows[butlerIndex];
+      lines.push('其他人的账已清；'+butler.name+(butler.balance>0.001?'垫付 '+fmt(butler.balance):butler.balance<-0.001?'待补 '+fmt(-butler.balance):'已平'));
+    }
+    rows.forEach(row=>{
+      const status=changeStatus(row,row.name===changeSettlement.butler,butlerIndex>=0);
+      let line=row.name+'：原应付 '+fmt(row.originalDue)+'，调整额 '+(row.adjust>=0?'+':'')+fmt(row.adjust)+'，应收 '+fmt(row.finalDue)
+        +'，实收 '+(row.paidNum==null?'未填':fmt(row.paidNum))+'，状态 '+status.text;
+      line+='，差额痕迹 '+(row.paidNum==null?'未填实收':row.balance<0?'−'+fmt(-row.balance):row.balance>0?'+'+fmt(row.balance):fmt(0));
+      if(row.record.settled) line+='［已结清］';
+      if(row.record.note&&row.record.note.trim()) line+='，备注：'+row.record.note.trim();
+      lines.push(line);
+    });
+    const netText=Math.abs(unsettledNet)<0.001?'已平':(unsettledNet>0?'待收 ':'多收 ')+fmt(Math.abs(unsettledNet));
+    lines.push('合计：应收 '+fmt(dueTotal)+'，实收 '+fmt(paidTotal)+'，未结清净额 '+netText);
+    copy(lines.join('\n'),'收款记录已复制 ✔');
+  }
+};
+
+$('chgbody').addEventListener('blur',e=>{
+  if(e.target.matches('.cdue-edit')){
+    const cell=e.target.closest('.chg-due-cell');
+    if(cell) cell.classList.remove('editing');
+  }
+},true);
+
+$('chgbody').onkeydown=e=>{
+  if(e.key==='Enter'&&e.target.matches('.cdue-edit')){
+    e.preventDefault(); e.target.blur(); return;
+  }
+  if(e.key==='Enter'&&e.target.matches('.cpaid')){
+    e.preventDefault();
+    const inputs=[...$('chgRows').querySelectorAll('.cpaid')];
+    const index=inputs.indexOf(e.target);
+    (inputs[index+1]||inputs[0]).focus();
+  }
+};
+
+$('newChangeOrder').onclick=()=>{
+  if(!confirm('新建一单：保留姓名、原应付和总管家，清空调整额、实收、备注和结清？')) return;
+  const rows=splitCalc().rows;
+  rows.forEach(row=>{
+    changeSettlement.people[row.name]={adjust:0,note:'',settled:false};
+    delete paidMap[row.name];
+  });
+  saveChangeSettlement();
+  savePaid();
+  renderChange();
+  toast('已新建一单，名单保留');
+};
 
 function refreshLangBtn(){ $('langBtn').textContent = langMode==='en' ? '🌐 EN' : '🌐 中/EN'; }
 $('langBtn').onclick=()=>{ langMode = langMode==='en'?'zh':'en'; saveLang(); refreshLangBtn(); renderBlocks(); toast(langMode==='en'?'预览：纯英文':'预览：中英对照'); };
