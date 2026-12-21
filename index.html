@@ -120,7 +120,7 @@ input { min-width: 0; }
 /* 主布局 */
 .layout { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 20px 24px 44px; display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 24px; align-items: start; }
 .store-rail {
-  position: sticky; top: 124px;
+  position: sticky; top: 124px; max-height: calc(100vh - 144px); overflow-y: auto; overscroll-behavior-y: contain;
   border-radius: 22px; padding: 16px 10px 12px;
   background: rgba(253, 255, 251, 0.82);
   border: 1.5px solid rgba(255, 255, 255, 0.92);
@@ -669,9 +669,9 @@ input { min-width: 0; }
 
 <script>
 const DEFAULT_MENU = [
-{"id":"yummio","name":"Yummio","sub":"韩菲融合 · Toledo", "image":"yummio.jpg", "groups":[{"g":"韩餐 Korean Meals","items":[["Beef Bulgogi","韩式烤牛肉饭",248,0,""],["Bibimbap","石锅拌饭",198,1,"蔬菜+鸡肉+辣酱"],["Gamjatang","土豆猪骨汤",248,1,"带粉条"],["Ramen with Kimbap","拉面+紫菜包饭",288,0,""],["Kimchi Fried Rice","泡菜炒饭",198,0,"微酸甜，可加蛋"],["Pork Bulgogi","韩式烤猪肉饭",198,0,""],["Ribs","酱炖短肋排饭",198,0,""],["Samgyupsal","韩式五花肉套餐",398,0,"300g肉+生菜+泡菜+辣酱"],["Budae Jigae Pork","猪肉部队锅",448,1,"午餐肉火腿泡菜拉面"],["Budae Jigae Seafoods","海鲜部队锅",498,1,"鱿鱼虾蔬菜"],["Seafoods","海鲜汤（配米饭）",348,0,"鱿鱼虾时蔬"],["Tteokbokki","炒年糕",198,1,"甜辣，带鱼饼"],["Galbitang","牛肋排汤",348,1,"蔬菜粉条牛肉"],["Spicy Squid","香辣鱿鱼盖饭",248,1,"招牌"],["Pork and Squid","猪肉鱿鱼盖饭",248,1,""],["Spicy Shrimp","香辣虾盖饭",268,1,""]]},{"g":"配菜 Sides","items":[["Kimchi","泡菜",98,0,""],["Egg","鸡蛋",40,0,""],["Rice","米饭",40,0,""],["Meat for Samgyupsal","五花肉加肉",248,0,""],["Side Dish for Samgyupsal","五花肉配套小菜",148,0,""],["Kimbap only","纯紫菜包饭",168,0,""],["Ramen only","纯拉面",128,0,""],["Lettuce","生菜（包肉用）",78,0,""],["Platter Rice","拼盘配米饭",158,0,""]]},{"g":"招牌 Signature Menu","items":[["Tomahawk (with rice)","战斧牛排·配米饭",468,0,""],["Tomahawk (with mashed potato)","战斧牛排·配土豆泥",498,0,""],["Baby Back Ribs (with rice)","烤猪肋排·配米饭",388,0,""],["Baby Back Ribs (with mashed)","烤猪肋排·配土豆泥",420,0,""],["Meatballs with Mashed Potato","肉丸配土豆泥",368,0,"奶油酱汁"],["American Cheese Burger","美式芝士汉堡",320,0,"配薯条"],["Carbonara","卡邦尼奶油意面",298,0,""],["Bolognese","肉酱意面",298,0,""]]},{"g":"菲式分享餐 Filipino","items":[["Pancit Canton","菲式酱油炒面",288,0,"干炒面，可备注面酱分开"],["Chopsuey","杂菜烩",288,0,""],["Sizzling Bulalo","铁板牛骨汤（单人）",268,1,""],["Gambas","蒜香香辣虾",498,1,""],["Pork Sisig","铁板碎猪肉",248,0,"菲式招牌"],["Bulalo Soup","牛骨清汤",568,0,""],["Bam-i","宿务炒米粉",288,0,""],["Fish in Lemon Butter Sauce","柠檬黄油鱼",548,0,""],["Pompano Fish","金鲳鱼",548,0,""],["Caesar Salad","凯撒沙拉",268,0,""],["Crispy Pata (Medium)","脆皮猪肘·中",698,0,""],["Crispy Pata (Large)","脆皮猪肘·大",748,0,""],["Calamares (Platter)","炸鱿鱼圈拼盘",498,0,""]]},{"g":"鸡肉 Chicken","items":[["Barbecue Chicken Platter","烤鸡拼盘（3-4人）",498,0,""],["Spicy Chicken Platter","辣鸡拼盘（3-4人）",498,1,""],["Teriyaki Chicken Platter","照烧鸡拼盘（3-4人）",498,0,""],["Fried Chicken","炸鸡",178,0,""],["Buffalo Wings","布法罗辣鸡翅",178,1,""]]},{"g":"汉堡三明治 Burger","items":[["Bacon & Beef","培根牛肉堡",198,0,""],["Beef","牛肉汉堡",178,0,""],["Clubhouse","总汇三明治",188,0,""],["Fries","薯条",75,0,""]]}]},
 {"id":"acapulco","name":"Al Fresco","sub":"Acapulco · 海鲜", "image":"ACAPUCLO2.jpg", "groups":[{"g":"Sutukil 海鲜（称重 250g 起）","items":[["Shrimp Gambas","蒜香辣炒虾",null,1,"虾 ₱395/250g"],["Garlic Butter Shrimp","蒜香黄油虾",null,0,"虾 ₱395/250g"],["Honey Glazed Shrimp","蜜汁虾",null,0,"虾 ₱395/250g"],["Grilled Shrimp","炭烤虾",null,0,"虾 ₱395/250g"],["Shrimp Sinigang","虾酸汤",null,0,"虾 ₱395/250g"],["Kinilaw (Fish or Shrimp)","酸腌生鱼/生虾",null,1,"生腌，慎点；虾395 鱼345 /250g"],["Squid Adobo","阿斗波焖鱿鱼",null,0,"鱿鱼 ₱365/250g"],["Grilled Squid","炭烤鱿鱼",null,0,"鱿鱼 ₱365/250g；可选甜辣"],["Squid Calamari","酥炸鱿鱼圈",null,0,"鱿鱼 ₱365/250g"],["Butterfly Calamari","蝴蝶炸鱿鱼",null,0,"鱿鱼 ₱365/250g"],["Grilled Tuna Panga","烤金枪鱼下巴",null,0,"金枪鱼 ₱395/250g"],["Grilled Tuna Belly","烤金枪鱼腹",null,0,"金枪鱼 ₱395/250g"],["Pritong na Golden Pompano","炸金鲳鱼",null,0,"鱼 ₱345/250g"],["Sweet & Sour Lapulapu Fish","酸甜石斑鱼",null,0,"鱼 ₱345/250g"],["Steamed Fish","清蒸鱼",null,0,"鱼 ₱345/250g"],["Grilled Fish","炭烤鱼",null,0,"鱼 ₱345/250g"],["Deep Fried Bangus","酥炸虱目鱼",null,0,"₱495/500g"],["Tinola Halaan","蛤蜊姜清汤",null,0,"蛤蜊 ₱335/250g"],["Grilled/Baked Scallops","烤/焗扇贝",285,0,"按份"],["Sweet Chili Crabs","甜辣螃蟹",null,1,"₱995/500g"],["Rock Lobster","岩龙虾",null,0,"₱2135/500g"],["Curacha Lobster","库拉查龙虾",null,0,"₱995/500g"],["Mudcrab","青蟹",null,0,"₱1650/500g"]]},{"g":"Al Fresco Favorites 热菜","items":[["Sesame Chicken","芝麻鸡",325,0,""],["Cordon Bleu","蓝带芝士鸡排",465,0,""],["Gen Tso's Chicken","左宗棠鸡",325,0,"酸甜微辣"],["Chicken Wings","鸡翅（辣/照烧/蜜芥末/蜜帕玛森）",305,0,""],["Battered Chicken","脆皮炸鸡",345,0,""],["Beef Broccoli","西兰花炒牛肉",375,0,""],["Mongolian Beef","蒙古牛肉",375,0,""],["Lumpia","春卷",275,0,""],["Pork Sisig","铁板碎猪肉",295,0,""],["Crispy Pata","脆皮猪肘",685,0,""],["Baby Back Ribs","烤猪肋排",615,0,""],["Pork Caldereta","番茄炖猪肉",365,0,""],["Sweet & Sour Pork","糖醋猪肉",335,0,""],["Bicol Express","椰奶辣猪肉",315,1,"很辣"],["Grilled Pork Belly","炭烤五花肉",385,0,""],["Bam-i","菲式炒米粉",275,0,""],["Pancit Guisado","菲式炒面",275,0,"可备注面酱分开"],["Beef Pochero","番茄炖牛肉",695,0,""],["Ginataang Monggo","椰奶煮绿豆",305,0,""],["Native Chicken Tinola","本土姜鸡汤",415,0,""],["Pork Sinigang","酸汤猪肉",395,0,""],["Pinakbet","菲律宾杂蔬煲",245,0,""],["Chop Suey","杂菜烩",265,0,""]]},{"g":"炒饭 Rice","items":[["Squid Rice","鱿鱼饭（墨鱼汁）",425,0,""],["Shanghai Rice","上海炒饭",345,0,""],["Shrimp Fried Rice w/ Basil","罗勒虾炒饭",425,0,""]]},{"g":"甜品 Desserts","items":[["Halo-Halo","哈罗哈罗",235,0,""],["Banana Split","香蕉船",245,0,""],["Leche Flan","焦糖布丁",125,0,""],["Frozen Mango Float","芒果冰糕",195,0,""],["Mango Graham","芒果格雷厄姆",145,0,""],["Ube Halaya","紫薯泥",245,0,""]]},{"g":"酒水饮品（部分标价）","items":[["Corona","科罗娜啤酒",225,0,""],["Heineken","喜力啤酒",245,0,""],["Jack & Coke in Can","杰克可乐罐装",195,0,""],["Smirnoff Mule","斯米诺骡子",195,0,""],["Jack Daniels","杰克丹尼",155,0,""],["Fresh Coconut","新鲜椰子",155,0,""],["Mango Shake","芒果奶昔",145,0,""],["Banana Shake","香蕉奶昔",145,0,""],["Cappuccino","卡布奇诺",140,0,""],["Latte","拿铁",130,0,""],["Thai Milk Tea","泰式奶茶",150,0,""]]}]},
 {"id":"jollibee","name":"Jollibee","sub":"快乐蜂 · 快餐", "image":"Jollibee.jpg", "groups":[{"g":"Chickenjoy 炸鸡","items":[["C1 1-pc Chickenjoy","单块炸鸡（配饭+肉汁）",105,0,"升级辣味 +7；加饭 +40"],["C2 2-pc Chickenjoy","2块炸鸡",195,0,""],["C3 1-pc w/ Jolly Spaghetti","1块炸鸡+甜意面",185,0,""],["C4 1-pc w/ Palabok","1块炸鸡+虾酱米线",259,0,""],["C5 1-pc w/ Fries","1块炸鸡+薯条",170,0,""],["1-pc w/ Mashed Potato","1块炸鸡+土豆泥",180,0,""],["C8 1-pc w/ Burger Steak","1块炸鸡+蘑菇牛肉饼",185,0,""],["G7 4-pc Bucket","4块炸鸡桶",379,0,""],["6-pc Bucket","6块炸鸡桶",525,0,""],["8-pc Bucket","8块炸鸡桶",675,0,""]]},{"g":"Jolly Spaghetti 甜意面","items":[["S2 Jolly Spaghetti","甜意面（单人）",139,0,"甜口，带香肠丁"],["S3 w/ Yumburger","意面+原味小汉堡",135,0,""],["S4 w/ Cheesy Yumburger","意面+芝士小汉堡",164,0,""],["S5 w/ Burger Steak","意面+牛肉饼",150,0,""],["S6 Family Pan","家庭大盘意面",285,0,""]]},{"g":"Burger 汉堡","items":[["Y1 Yumburger","原味牛肉小汉堡",145,0,""],["Y2 Cheesy Yumburger","芝士小汉堡",150,0,""],["Special Cheesy Yumburger","特浓芝士小汉堡",160,0,""],["Y3 Bacon Cheesy Yumburger","培根芝士汉堡",199,0,""],["Y4 Champ Jr.","Champ小厚牛堡",220,0,""],["Y6 Aloha Champ Jr.","夏威夷Champ Jr.",249,0,""],["Y7 Champ","Champ大厚牛堡",325,0,""]]},{"g":"Sandwiches & Snacks","items":[["Crunchy Chicken Sandwich","脆鸡三明治",145,0,"加生菜番茄 +29"],["Jolly Hotdog","Jolly热狗",155,0,""],["Chicken Nuggets 6-pc","6块鸡块",170,0,""],["Chicken Nuggets 10-pc","10块鸡块",199,0,""],["Fries w/ Coke Float","薯条+可乐浮岛",99,0,""],["Fries w/ Mini Choco Sundae","薯条+迷你巧克力圣代",95,0,""]]},{"g":"Rice Meals 饭类","items":[["B1 1-pc Burger Steak","1份蘑菇牛肉饼",85,0,""],["B2 2-pc Burger Steak","2份蘑菇牛肉饼",149,0,""],["B3 1-pc Burger Steak w/ Fries","牛肉饼+薯条",139,0,""],["Pepper Cream Chicken Fillet 1-pc","胡椒奶油鸡柳",99,0,""],["Pepper Cream Chicken Fillet 1-pc w/ Fries","胡椒奶油鸡柳+薯条",99,0,""],["Pepper Cream Chicken Fillet 2-pc","2份胡椒奶油鸡柳",175,0,""],["Pepper Cream w/ Jolly Spaghetti","胡椒奶油鸡柳+意面",159,0,""],["B5 6-pc Burger Steak Family Pan","6份牛肉饼家庭盘",400,0,""],["B6 8-pc Burger Steak Family Pan","8份牛肉饼家庭盘",530,0,""]]},{"g":"Super Meals 超值套餐","items":[["Super Meal A","炸鸡+半份意面+热狗+饭+饮料",200,0,""],["Super Meal B","炸鸡+半份意面+薯条+饭+饮料",200,0,""],["Super Meal C","炸鸡+半份意面+牛肉饼+饭+饮料",230,0,""],["Super Meal D","汉堡+半份意面+薯条+饮料",150,0,""],["Mix & Match 85","任选：意面/汉堡/牛肉饼",85,0,""],["Mix & Match 95","任选：热狗/芝士堡/脆鸡三明治",95,0,""]]},{"g":"甜品饮品","items":[["Peach Mango Pie","桃子芒果派",50,0,"大号 ₱79"],["Peach Mango Pie (Large)","桃子芒果派·大",79,0,""],["Choco Sundae","巧克力圣代",59,0,""],["Cookies and Cream Sundae","曲奇奶油圣代",79,0,""],["Coke Float","可乐冰淇淋浮岛",75,0,""],["Hot Fresh Brew","热咖啡",69,0,""],["Iced Mocha","冰摩卡",79,0,""],["Iced Latte","冰拿铁",75,0,""],["Iced Vanilla","冰香草拿铁",84,0,""],["Vanilla Float","香草浮岛",90,0,""],["Iced Caramel","冰焦糖拿铁",90,0,""],["Caramel Float","焦糖浮岛",100,0,""]]}]},
+{"id":"yummio","name":"Yummio","sub":"韩菲融合 · Toledo", "image":"yummio.jpg", "groups":[{"g":"韩餐 Korean Meals","items":[["Beef Bulgogi","韩式烤牛肉饭",248,0,""],["Bibimbap","石锅拌饭",198,1,"蔬菜+鸡肉+辣酱"],["Gamjatang","土豆猪骨汤",248,1,"带粉条"],["Ramen with Kimbap","拉面+紫菜包饭",288,0,""],["Kimchi Fried Rice","泡菜炒饭",198,0,"微酸甜，可加蛋"],["Pork Bulgogi","韩式烤猪肉饭",198,0,""],["Ribs","酱炖短肋排饭",198,0,""],["Samgyupsal","韩式五花肉套餐",398,0,"300g肉+生菜+泡菜+辣酱"],["Budae Jigae Pork","猪肉部队锅",448,1,"午餐肉火腿泡菜拉面"],["Budae Jigae Seafoods","海鲜部队锅",498,1,"鱿鱼虾蔬菜"],["Seafoods","海鲜汤（配米饭）",348,0,"鱿鱼虾时蔬"],["Tteokbokki","炒年糕",198,1,"甜辣，带鱼饼"],["Galbitang","牛肋排汤",348,1,"蔬菜粉条牛肉"],["Spicy Squid","香辣鱿鱼盖饭",248,1,"招牌"],["Pork and Squid","猪肉鱿鱼盖饭",248,1,""],["Spicy Shrimp","香辣虾盖饭",268,1,""]]},{"g":"配菜 Sides","items":[["Kimchi","泡菜",98,0,""],["Egg","鸡蛋",40,0,""],["Rice","米饭",40,0,""],["Meat for Samgyupsal","五花肉加肉",248,0,""],["Side Dish for Samgyupsal","五花肉配套小菜",148,0,""],["Kimbap only","纯紫菜包饭",168,0,""],["Ramen only","纯拉面",128,0,""],["Lettuce","生菜（包肉用）",78,0,""],["Platter Rice","拼盘配米饭",158,0,""]]},{"g":"招牌 Signature Menu","items":[["Tomahawk (with rice)","战斧牛排·配米饭",468,0,""],["Tomahawk (with mashed potato)","战斧牛排·配土豆泥",498,0,""],["Baby Back Ribs (with rice)","烤猪肋排·配米饭",388,0,""],["Baby Back Ribs (with mashed)","烤猪肋排·配土豆泥",420,0,""],["Meatballs with Mashed Potato","肉丸配土豆泥",368,0,"奶油酱汁"],["American Cheese Burger","美式芝士汉堡",320,0,"配薯条"],["Carbonara","卡邦尼奶油意面",298,0,""],["Bolognese","肉酱意面",298,0,""]]},{"g":"菲式分享餐 Filipino","items":[["Pancit Canton","菲式酱油炒面",288,0,"干炒面，可备注面酱分开"],["Chopsuey","杂菜烩",288,0,""],["Sizzling Bulalo","铁板牛骨汤（单人）",268,1,""],["Gambas","蒜香香辣虾",498,1,""],["Pork Sisig","铁板碎猪肉",248,0,"菲式招牌"],["Bulalo Soup","牛骨清汤",568,0,""],["Bam-i","宿务炒米粉",288,0,""],["Fish in Lemon Butter Sauce","柠檬黄油鱼",548,0,""],["Pompano Fish","金鲳鱼",548,0,""],["Caesar Salad","凯撒沙拉",268,0,""],["Crispy Pata (Medium)","脆皮猪肘·中",698,0,""],["Crispy Pata (Large)","脆皮猪肘·大",748,0,""],["Calamares (Platter)","炸鱿鱼圈拼盘",498,0,""]]},{"g":"鸡肉 Chicken","items":[["Barbecue Chicken Platter","烤鸡拼盘（3-4人）",498,0,""],["Spicy Chicken Platter","辣鸡拼盘（3-4人）",498,1,""],["Teriyaki Chicken Platter","照烧鸡拼盘（3-4人）",498,0,""],["Fried Chicken","炸鸡",178,0,""],["Buffalo Wings","布法罗辣鸡翅",178,1,""]]},{"g":"汉堡三明治 Burger","items":[["Bacon & Beef","培根牛肉堡",198,0,""],["Beef","牛肉汉堡",178,0,""],["Clubhouse","总汇三明治",188,0,""],["Fries","薯条",75,0,""]]}]},
 {"id":"manginasal","name":"Mang Inasal","sub":"菲式烤鸡 · Inasal", "image":"manginasal2.jpg", "groups":[{"g":"Ihaw-Sarap 单点（Solo / 配饮料）","items":[["Chicken Inasal Regular","原味烤鸡（常规）",99,0,"配饮料 ₱134；加辣 +15"],["Chicken Inasal Regular w/ Drink","原味烤鸡·配饮料",134,0,""],["Bangus Sisig","虱目鱼铁板碎",135,1,"配饮料 ₱170"],["Grilled Liempo","烤五花肉",135,0,"配饮料 ₱170"],["Sizzling Liempo","铁板五花肉",146,0,"配饮料 ₱181，蘑菇酱+饭"],["Paa Large (PM1)","大鸡腿",139,0,"配饮料 ₱174；加辣 +15"],["Pecho Large (PM2)","大鸡胸",169,0,"配饮料 ₱204；加辣 +15"],["Soy Garlic Chicken Bowl","蒜香鸡肉碗",89,0,"配饮料 ₱124"],["Pork Sisig Bowl","猪肉铁板碎碗",89,1,"配饮料 ₱124"]]},{"g":"Pork BBQ 猪肉串","items":[["Pork BBQ","原味猪肉串",99,0,"配饮料 ₱134"],["Spicy Pork BBQ","香辣猪肉串",104,1,"配饮料 ₱144"],["Pork BBQ w/ Peanut Sauce & Java Rice","花生酱猪肉串套餐",135,0,"配饮料 ₱170"],["Pork BBQ Buddy","猪肉串拼盘·2-3人",193,0,""],["Pork BBQ Family","猪肉串拼盘·4-6人",475,0,""],["Pork BBQ Party","猪肉串拼盘·派对装",950,0,""],["Spicy Pork BBQ Buddy","辣猪肉串·2-3人",205,1,""],["Spicy Pork BBQ Family","辣猪肉串·4-6人",505,1,""],["Spicy Pork BBQ Party","辣猪肉串·派对装",999,1,""]]},{"g":"Grilled Favorites 分享装","items":[["Paa 2pcs","烤鸡腿2块",268,0,""],["Paa 4pcs","烤鸡腿4块",534,0,""],["Paa & Pecho 2pcs","鸡腿+鸡胸2块",298,0,""],["Paa & Pecho 4pcs","鸡腿+鸡胸4块",594,0,""],["Pecho 2pcs","烤鸡胸2块",328,0,""],["Pecho 4pcs","烤鸡胸4块",654,0,""],["Salo-Sarap Ihaw Duo","双人烤物组合",367,0,"2鸡腿+2猪肉串"],["Salo-Sarap Ihaw Combo A","组合A",709,0,"2鸡腿+4猪肉串+2烤五花"],["Salo-Sarap Ihaw Combo B","组合B",739,0,"1鸡腿+1鸡胸+4串+2五花"],["Salo-Sarap Ihaw Combo C","组合C",769,0,"2鸡胸+4串+2五花"],["Liempo Buddy","烤五花肉·2-3人",260,0,""],["Liempo Family","烤五花肉·4-6人",518,0,""],["Pork Sisig Platter","猪肉铁板碎拼盘",285,1,""],["Bangus Sisig Platter","虱目鱼铁板碎拼盘",390,1,""]]},{"g":"Fiesta Bundles 节日套餐","items":[["Chicken Inasal & Pork BBQ Buddy","烤鸡+猪肉串·2-3人",470,0,"含饮料"],["Chicken Inasal & Pork BBQ Family","烤鸡+猪肉串·4-6人",865,0,"含饮料"],["All Chicken Inasal (Paa) Buddy","全鸡腿·2-3人",495,0,""],["All Chicken Inasal (Paa) Family","全鸡腿·4-6人",995,0,""],["All Chicken Inasal (Pecho) Buddy","全鸡胸·2-3人",585,0,""],["All Chicken Inasal (Pecho) Family","全鸡胸·4-6人",1175,0,""],["Pork BBQ & Grilled Liempo Buddy","猪肉串+五花·2-3人",425,0,""],["Pork BBQ & Grilled Liempo Family","猪肉串+五花·4-6人",850,0,""],["Chicken Inasal Paa & Grilled Liempo Buddy","鸡腿+五花·2-3人",495,0,""],["Chicken Inasal Paa & Grilled Liempo Family","鸡腿+五花·4-6人",965,0,""]]},{"g":"Solo Fiesta / Palabok","items":[["Solo Fiesta 2pc Chicken BBQ","2串猪肉串套餐",189,0,"配饮料 ₱224"],["Solo Fiesta Chicken Inasal Paa","鸡腿单人套餐",228,0,"配饮料 ₱264"],["Solo Fiesta Paa + 1pc Chicken BBQ","鸡腿+1串猪肉串",259,0,"配饮料 ₱294"],["Palabok Regular","菲式虾酱米线",89,0,"配饮料 ₱119"],["Palabok Family Size","虾酱米线·家庭份",345,0,""],["Palabok Party Size","虾酱米线·聚会份",681,0,""],["Lumpiang Togue 1pc","豆芽春卷1个",29,0,""],["Lumpiang Togue 2pc","豆芽春卷2个",55,0,""],["Lumpiang Togue 6pc","豆芽春卷6个",165,0,""]]},{"g":"Halo-Halo 甜品","items":[["Extra Creamy Halo-Halo (Small)","浓醇哈罗哈罗·小",75,0,""],["Extra Creamy Halo-Halo (Regular)","浓醇哈罗哈罗·常规",95,0,""],["Crema de Leche Halo-Halo (Small)","炼乳哈罗哈罗·小",75,0,""],["Crema de Leche Halo-Halo (Regular)","炼乳哈罗哈罗·常规",95,0,""],["Halo-Halo Add-on","加料",39,0,""]]}]},
 {"id":"chooks","name":"Chooks to Go","sub":"烤鸡 · 快餐带走", "image":"Chooks to Go.jpg", "groups":[{"g":"烤鸡 Roasted Chicken","items":[["Oven-Roasted Chicken (Whole)","烤全鸡·甜烤/椒盐/香辣",305,0,"甜味和胡椒味更合中国口味，肉很嫩很多汁；整只够3-4人"],["Oven-Roasted Chicken (Half)","烤半鸡·甜烤/椒盐/香辣",160,0,"甜烤+椒盐双拼最稳，肉嫩多汁"],["Pinoy Style Roast (Half)","菲式烤半鸡（新品）",160,0,"店里新推的菲式烤法，半只"]]},{"g":"烤肉 & 配菜","items":[["Juicy Liempo","烤猪五花",260,0,"招牌，一盘够2-3人，配饭最合适"]]}]},
 {"id":"seoul","name":"Seoul Corner","sub":"韩餐 · by Corndog Cafe", "image":"Seoul Corner.jpg", "tip":"⚠️ <b>这家的奶茶类饮品大概率暂时买不到</b>，想点奶茶先问店家有没有；别的餐点正常。", "groups":[{"g":"饭碗 Rice Bowls","items":[["Bulgogi (Pork)","韩式烤猪肉饭",180,0,"配泡菜"],["Bulgogi (Chicken)","韩式烤鸡肉饭",180,0,"配泡菜"],["Bulgogi (Beef)","韩式烤牛肉饭",200,0,"配泡菜"],["Bibimbap (Beef)","石锅拌饭·牛肉",200,0,"肉+什锦蔬菜+辣酱"],["Bibimbap (Pork)","石锅拌饭·猪肉",200,0,"辣酱可另放"],["Bibimbap (Chicken)","石锅拌饭·鸡肉",200,0,"辣酱可另放"],["Kimchi Fried Rice","泡菜炒饭",110,1,"基础款带蛋，最便宜的主食"],["Kimchi Fried Rice w/ Spam","泡菜炒饭·加午餐肉",160,1,""],["Kimchi Fried Rice w/ Ham or Hotdog","泡菜炒饭·加火腿或热狗",140,1,""]]},{"g":"菲韩早餐 Silog（全天）","items":[["Spamsilog","午餐肉煎蛋饭",145,0,"配泡菜"],["Tocilog","甜腌猪肉煎蛋饭",145,0,"配泡菜"],["Cornsilog","咸牛肉煎蛋饭",145,0,"配泡菜"],["Longsilog","菲式长香肠煎蛋饭",120,0,"配泡菜"],["Hamsilog","火腿煎蛋饭",120,0,"配泡菜"],["Hotsilog","热狗煎蛋饭",120,0,"配泡菜"]]},{"g":"韩式热狗 Corndog（BEST SELLER）","items":[["Corndog OG Plain","热狗·纯肠",59,0,"外皮酥，最便宜的一款"],["Corndog OG Potato","热狗·纯肠裹土豆粒",90,0,"土豆粒外皮更脆"],["Corndog DUO Plain","热狗·半肠半马苏里拉",100,0,"能拉丝"],["Corndog DUO Potato","热狗·半肠半芝士裹土豆",110,0,""],["Corndog Mozza Plain","热狗·全马苏里拉芝士",125,0,"纯芝士款"],["Corndog Mozza Potato","热狗·全芝士裹土豆粒",140,0,"系列最高配，芝士能拉丝"]]},{"g":"面 & 锅 Noodles & Soup","items":[["Ramyun (Solo)","韩式拉面·单人份",95,1,"量不大，垫肚子"],["Ramyun (Barkadahan)","韩式拉面·分享份",180,1,"2-3人分"],["Rabokki (Solo)","拉面炒年糕·单人份",165,1,"拉面+年糕+鱼饼，甜辣口，很顶饱"],["Rabokki (Barkadahan)","拉面炒年糕·分享份",310,1,"2-3人分"],["Cheesy Buldak","芝士火鸡面",200,1,"辣度很高"],["Buddae Jjigae (Solo)","部队锅·单人份",245,1,"午餐肉火腿泡菜拉面"],["Buddae Jjigae (Barkadahan)","部队锅·分享份",470,1,"3-4人分"]]},{"g":"小食 Sides & Snacks","items":[["Buldak Omelette (Solo)","火鸡煎蛋卷",200,1,""],["Buldak Omelette (Overload)","火鸡煎蛋卷·加料版",250,1,"肉更多"],["Tteokbokki (Solo)","辣炒年糕·单人份",140,1,"甜辣，带鱼饼"],["Tteokbokki (Barkadahan)","辣炒年糕·分享份",260,1,"2-3人分"],["Enoki Rolls (Pork)","金针菇猪肉卷",180,0,""],["Enoki Rolls (Beef)","金针菇牛肉卷",200,0,""],["Kimbap","紫菜包饭（10-12片）",140,0,"也能当主食"],["Kimchi (200g)","泡菜 200g",100,1,"配饭解腻"],["Seasoned Seaweed","调味海苔",60,0,""],["Mandu","韩式蒸饺",140,0,""],["Musubi","饭团（一块）",65,0,"赶时间垫肚子"],["Fries (Small)","薯条·小",50,0,"芝士/烧烤/酸奶油可选"],["Fries (Medium)","薯条·中",100,0,""],["Fries (Large)","薯条·大",150,0,""]]}]},
@@ -777,7 +777,82 @@ const DEFAULT_MENU = [
     ["Strawberry Milkshake","草莓奶昔",179,0,""],
     ["Hazelnut Milkshake","榛果奶昔",179,0,""]
   ]}
-]}
+]},
+{
+  "id":"mcdonalds-toledo",
+  "name":"McDonald's Toledo",
+  "sub":"Toledo · McDonald's",
+  "image":"McDonalds.jpg",
+  "groups":[
+    {"g":"Chicken Value Meals","items":[
+      ["1-pc Chicken McDo with Egg & Garlic Rice","单块麦当劳炸鸡配鸡蛋蒜香饭",209,0,"方案一 / Option A: ₱209, 方案二 / Option B: ₱174"],
+      ["1-pc Chicken McDo with McSpaghetti","单块麦当劳炸鸡配麦当劳意面",262,0,"方案一 / Option A: ₱262, 方案二 / Option B: ₱221"],
+      ["2-pc Chicken McDo","双块麦当劳炸鸡",285,0,"方案一 / Option A: ₱285, 方案二 / Option B: ₱244"],
+      ["Chicken McDo with McShare Box","麦当劳炸鸡分享盒",655,0,"方案一 / Option A: ₱655, 方案二 / Option B: ₱520"],
+      ["Crispy Chicken Fillet Ala King","阿拉王酥脆鸡柳",171,0,"方案一 / Option A: ₱171, 方案二 / Option B: ₱130"],
+      ["6-pc Chicken McNuggets","6块麦乐鸡",215,0,""],
+      ["Golden Curry Fillet","黄金咖喱鸡柳",180,0,"方案一 / Option A: ₱180, 方案二 / Option B: ₱139"]
+    ]},
+    {"g":"Burger Value Meals","items":[
+      ["Double Cheeseburger","双层芝士汉堡",255,0,"方案一 / Option A: ₱255, 方案二 / Option B: ₱214"],
+      ["Cheeseburger","芝士汉堡",169,0,"方案一 / Option A: ₱169, 方案二 / Option B: ₱128"],
+      ["Big Mac","巨无霸",278,0,"方案一 / Option A: ₱278, 方案二 / Option B: ₱237"],
+      ["Quarter Pounder with Cheese","四分之一磅芝士汉堡",278,0,"方案一 / Option A: ₱278, 方案二 / Option B: ₱237"],
+      ["McChicken","麦香鸡",230,0,"方案一 / Option A: ₱230, 方案二 / Option B: ₱189"],
+      ["Crispy Chicken Sandwich","香脆鸡肉三明治",172,0,"方案一 / Option A: ₱172, 方案二 / Option B: ₱130"],
+      ["Cheesy Burger McDo","芝士汉堡 McDo",169,0,"方案一 / Option A: ₱169, 方案二 / Option B: ₱128"]
+    ]},
+    {"g":"Breakfast Platters","items":[
+      ["1-pc Chicken McDo with Egg & Garlic Rice","单块麦当劳炸鸡配鸡蛋蒜香饭",209,0,"方案一 / Option A: ₱209, 方案二 / Option B: ₱174"],
+      ["Crispy Chicken Fillet Ala King","阿拉王酥脆鸡柳",183,0,"方案一 / Option A: ₱183, 方案二 / Option B: ₱148"],
+      ["Longganisa with Egg & Garlic Rice","龙甘尼萨香肠配鸡蛋蒜香饭",137,0,"方案一 / Option A: ₱137, 方案二 / Option B: ₱102"],
+      ["Sausage with Egg & Garlic Rice","香肠配鸡蛋蒜香饭",186,0,"方案一 / Option A: ₱186, 方案二 / Option B: ₱151"],
+      ["Big Breakfast","丰盛早餐",189,0,""],
+      ["2-pc Hotcakes","双份松饼",116,0,""]
+    ]},
+    {"g":"Breakfast Sandwiches","items":[
+      ["Sausage McMuffin with Egg","猪柳蛋麦满分",169,0,"方案一 / Option A: ₱169, 方案二 / Option B: ₱134"],
+      ["Sausage McMuffin","猪柳麦满分",152,0,"方案一 / Option A: ₱152, 方案二 / Option B: ₱117"],
+      ["Cheesy Eggdesal","芝士蛋面包",160,0,"方案一 / Option A: ₱160, 方案二 / Option B: ₱125"],
+      ["Eggdesal","蛋面包",125,0,"方案一 / Option A: ₱125, 方案二 / Option B: ₱105"],
+      ["Cheesy Burger McDo","芝士汉堡 McDo",164,0,"方案一 / Option A: ₱164, 方案二 / Option B: ₱122"],
+      ["Crispy Chicken Sandwich","香脆鸡肉三明治",169,0,"方案一 / Option A: ₱169, 方案二 / Option B: ₱122"]
+    ]},
+    {"g":"Breakfast Hotcakes","items":[
+      ["2-pc Hotcakes with Sausage","双份松饼配香肠",180,0,"方案一 / Option A: ₱180, 方案二 / Option B: ₱145"],
+      ["2-pc Hotcakes","双份松饼",151,0,"方案一 / Option A: ₱151, 方案二 / Option B: ₱116"]
+    ]},
+    {"g":"Happy Meal","items":[
+      ["4-pc Chicken McNuggets Happy Meal","4块麦乐鸡开心乐园餐",179,0,""],
+      ["Double Egg McMuffin Happy Meal","双蛋麦满分开心乐园餐",187,0,""],
+      ["1-pc Chicken McDo Happy Meal","单块麦当劳炸鸡开心乐园餐",209,0,""],
+      ["McSpaghetti Happy Meal","麦当劳意面开心乐园餐",168,0,""],
+      ["Burger McDo Happy Meal","McDo汉堡开心乐园餐",159,0,""],
+      ["2-pc Hotcakes Happy Meal","双份松饼开心乐园餐",186,0,""]
+    ]},
+    {"g":"Holiday Specials","items":[
+      ["Holiday Specials","节日限定",177,0,"方案一 / Option A: ₱177, 方案二 / Option B: ₱218, 方案三 / Option C: ₱86"]
+    ]},
+    {"g":"Taste of Korea","items":[
+      ["Taste of Korea","韩式风味系列",265,0,"方案一 / Option A: ₱265, 方案二 / Option B: ₱235, 方案三 / Option C: ₱169"]
+    ]},
+    {"g":"Upgrade Add-ons","items":[
+      ["Hot Caramel Sundae","热焦糖圣代",54,0,""],
+      ["Hot Fudge Sundae","热巧克力圣代",54,0,""],
+      ["McFlurry Ube Oreo","Ube Oreo 麦旋风",76,0,""],
+      ["McShaker Fries BBQ Cheese","烧烤芝士摇摇薯条",104,0,""],
+      ["Coke Royal McFloat","Coke Royal 麦当劳漂浮饮料",29,0,""],
+      ["McCafe Iced Coffee Vanilla","麦咖啡香草冰咖啡",48,0,"方案一 / Option A: ₱48, 方案二 / Option B: ₱35"],
+      ["Coffee McFloat","咖啡漂浮饮料",59,0,"方案一 / Option A: ₱59, 方案二 / Option B: ₱38"],
+      ["Orange Juice","橙汁",10,0,""],
+      ["Iced Tea","冰茶",10,0,""],
+      ["Premium Roast Coffee","甄选烘焙咖啡",35,0,""],
+      ["McCafe Iced Coffee Original","麦咖啡原味冰咖啡",25,0,""],
+      ["McCafe Iced Coffee Caramel Milk","麦咖啡焦糖牛奶冰咖啡",50,0,""],
+      ["McCafe Iced Coffee Black","麦咖啡黑咖啡",20,0,""]
+    ]}
+  ]
+}
 ];
 
 const MENU_KEY='k_menu_v12', ACTUAL_KEY='k_actual', LANG_KEY='k_lang', PAID_KEY='k_paid', EXTRA_FEES_KEY='k_extra_fees_v1', CHANGE_SETTLEMENT_KEY='k_change_settlement_v1';
@@ -789,6 +864,34 @@ let MENU = (()=>{
   if(Array.isArray(cached)&&cached.length){
     const existingIds=new Set(cached.map(s=>s&&s.id).filter(Boolean));
     DEFAULT_MENU.forEach(s=>{ if(s&&s.id&&!existingIds.has(s.id)) cached.push(JSON.parse(JSON.stringify(s))); });
+    const mcdIndex=cached.findIndex(s=>s&&s.id==='mcdonalds-toledo');
+    const defaultMcd=DEFAULT_MENU.find(s=>s&&s.id==='mcdonalds-toledo');
+    const storedMcd=cached[mcdIndex];
+    const hasUntranslatedItems=storedMcd&&Array.isArray(storedMcd.groups)&&storedMcd.groups.some(g=>
+      Array.isArray(g.items)&&g.items.some(item=>Array.isArray(item)&&item[0]&&!item[1])
+    );
+    const hasUntranslatedOptions=storedMcd&&Array.isArray(storedMcd.groups)&&storedMcd.groups.some(g=>
+      Array.isArray(g.items)&&g.items.some(item=>Array.isArray(item)&&/方案[一二三]:/.test(item[4]||''))
+    );
+    if(mcdIndex>=0&&defaultMcd&&hasUntranslatedItems){
+      cached[mcdIndex]=JSON.parse(JSON.stringify(defaultMcd));
+      try{ localStorage.setItem(MENU_KEY,JSON.stringify(cached)); }catch(e){}
+    }else if(mcdIndex>=0&&hasUntranslatedOptions){
+      let updatedOptions=false;
+      storedMcd.groups.forEach(g=>{
+        if(!Array.isArray(g.items)) return;
+        g.items.forEach(item=>{
+          if(!Array.isArray(item)) return;
+          const currentOptions=String(item[4]||'');
+          const upgraded=currentOptions
+            .replace(/方案一\s*:/g,'方案一 / Option A:')
+            .replace(/方案二\s*:/g,'方案二 / Option B:')
+            .replace(/方案三\s*:/g,'方案三 / Option C:');
+          if(upgraded!==currentOptions){ item[4]=upgraded; updatedOptions=true; }
+        });
+      });
+      if(updatedOptions) try{ localStorage.setItem(MENU_KEY,JSON.stringify(cached)); }catch(e){}
+    }
     return cached;
   }
   return JSON.parse(JSON.stringify(DEFAULT_MENU));
@@ -901,6 +1004,20 @@ const NOTES=[
 
 function getOpts(k, it, groupName) {
   const desc = it[4] || '';
+  const hasLocalizedOptions=/[\u4e00-\u9fff][^,:，]*:\s*(?:₱)?\d+/.test(desc);
+  if (k.startsWith('mcdonalds-toledo#') && hasLocalizedOptions) {
+    const matches = desc.matchAll(/([^,，:]+?):\s*(?:₱)?(\d+)/g);
+    const opts = [];
+    for (const match of matches) {
+      const labels=match[1].split(/\s*\/\s*/);
+      opts.push({
+        en: labels.length>1?labels[1].trim():labels[0].trim(),
+        zh: labels[0].trim(),
+        price: Number(match[2])
+      });
+    }
+    if (opts.length > 0) return opts;
+  }
   if (desc.match(/[A-Za-z0-9"\s]+:\s*\d+/)) {
     const matches = desc.matchAll(/([A-Za-z0-9"\s']+?):\s*(?:₱)?(\d+)/g);
     const opts = [];
@@ -2196,7 +2313,7 @@ $('newChangeOrder').onclick=()=>{
 };
 
 function refreshLangBtn(){ $('langBtn').textContent = langMode==='en' ? '🌐 EN' : '🌐 中/EN'; }
-$('langBtn').onclick=()=>{ langMode = langMode==='en'?'zh':'en'; saveLang(); refreshLangBtn(); renderBlocks(); toast(langMode==='en'?'预览：纯英文':'预览：中英对照'); };
+$('langBtn').onclick=()=>{ langMode = langMode==='en'?'zh':'en'; saveLang(); refreshLangBtn(); renderBlocks(); syncPreviewAfterRender(); toast(langMode==='en'?'预览：纯英文':'预览：中英对照'); };
 
 function updateDiff(){
   const dh=$('diffHint'); if(!dh) return;
@@ -2973,9 +3090,12 @@ window.pickedByShop=function(){
 window.singlePersonText=function(person){
   const pp=perPerson[person]||{}; const keys=Object.keys(pp);
   if(!keys.length) return '【'+person+'】暂无点餐明细';
+  const mcdOnly=keys.every(k=>{ const r=itemByKey(k); return r&&r.st.id==='mcdonalds-toledo'; });
+  const englishMcd=langMode==='en'&&mcdOnly;
+  const personLabel=englishMcd&&/[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/.test(person)?'Customer':person;
   const {fee:feeN,perFee}=splitCalc();
   let sub=0,hasWeigh=false;
-  const title=person==='__PENDING__'?'【⚠ 待分配菜品】':'【点餐核对 · '+person+'】';
+  const title=englishMcd?(person==='__PENDING__'?'Unassigned items':'Order check · '+personLabel):(person==='__PENDING__'?'【⚠ 待分配菜品】':'【点餐核对 · '+person+'】');
   const lines=[title];
   keys.forEach((k,idx)=>{
     const r=itemByKey(k); if(!r) return;
@@ -2996,13 +3116,16 @@ window.singlePersonText=function(person){
     const extraSum=extraTotalForExtra(ex);
     const lineTotal=(up==null?0:up*q)+extraSum;
     if(up==null) hasWeigh=true; else sub+=up*q+extraSum;
-    const priceStr=up==null?'称重/时价':formatPeso(lineTotal);
-    lines.push((idx+1)+'. ['+st.name+'] '+displayZh+' ('+displayEn+') ×'+q+' — '+priceStr+(note?' [备注: '+note+']':''));
-    const attrs=extraOptionParts(ex,true,true);
-    if(attrs.length) lines.push('   └ 糖冰/加料：'+attrs.join('；'));
+    const priceStr=up==null?(englishMcd?'by weight / market price':'称重/时价'):formatPeso(lineTotal);
+    const itemName=englishMcd?displayEn:displayZh+' ('+displayEn+')';
+    const noteOption=ITEM_NOTE_OPTS.find(o=>o.zh===note);
+    const noteText=englishMcd&&note?((noteOption&&noteOption.en)||(/[ \u3400-\u9fff\u3000-\u303f\uff00-\uffef]/.test(note)?'Custom note omitted':note)):note;
+    lines.push(englishMcd?(idx+1)+'. ['+st.name+'] '+itemName+' ×'+q+' — '+priceStr+(noteText?' [Note: '+noteText+']':''):(idx+1)+'. ['+st.name+'] '+itemName+' ×'+q+' — '+priceStr+(note?' [备注: '+note+']':''));
+    const attrs=extraOptionParts(ex,!englishMcd,true);
+    if(attrs.length) lines.push(englishMcd?'   - Sugar / ice / add-ons: '+attrs.join('; '):'   └ 糖冰/加料：'+attrs.join('；'));
   });
-  lines.push('菜品小计：'+formatPeso(sub)+(hasWeigh?'（含称重待定）':''));
-  if(person!=='__PENDING__' && feeN>0) lines.push('跑腿分摊：+'+formatPeso(perFee)+' → 预计应付：'+formatPeso(sub+perFee));
+  lines.push(englishMcd?'Food subtotal: '+formatPeso(sub)+(hasWeigh?' (weight-based item pending)':''):'菜品小计：'+formatPeso(sub)+(hasWeigh?'（含称重待定）':''));
+  if(person!=='__PENDING__' && feeN>0) lines.push(englishMcd?'Shared delivery fee: +'+formatPeso(perFee)+' → Estimated total: '+formatPeso(sub+perFee):'跑腿分摊：+'+formatPeso(perFee)+' → 预计应付：'+formatPeso(sub+perFee));
   return lines.join('\n');
 };
 window.allByPersonText=function(){
@@ -3047,7 +3170,8 @@ window.shopText=function(s,list,zh,includeDrinkOwner=true){
       }
     }
     const nm=zh?((displayEn+'  '+displayZh).trim()):displayEn;
-    lines.push('【Item '+i+'】'+nm+(it[3]?' (spicy)':'')+(groupName&&/热|Hot/i.test(groupName)?' [Hot]':''));
+    const itemLabel=!zh&&s.id==='mcdonalds-toledo'?'[Item '+i+'] ':'【Item '+i+'】';
+    lines.push(itemLabel+nm+(it[3]?' (spicy)':'')+(groupName&&/热|Hot/i.test(groupName)?' [Hot]':''));
     lines.push('  - Qty: '+q);
     if(notes.length) lines.push('  - Note: '+notes.join(', '));
     if(extraParts.length) lines.push('  - Options: '+extraParts.join('；'));
