@@ -2696,7 +2696,7 @@ function isDrinkParent(r){
   const group=r.groupName||'';
   if(/加料|Sinkers|Toppings/i.test(group)) return false;
   const text=[r.it[0],r.it[1],group,r.it[4]||''].join(' ').toLowerCase();
-  return /奶茶|水果茶|酸奶|鲜榨|饮品|饮料|奶昔|咖啡|可可|抹茶|柠檬|椰子|可乐|汽水|\btea\b|\bcoffee\b|\blatte\b|\bmocha\b|\bcappuccino\b|\bshake\b|\bdrink\b|\bboba\b|\bjuice\b|\blemonade\b|\bcoke\b|\bpepsi\b|\bwater\b/.test(text);
+  return /奶茶|水果茶|酸奶|鲜榨|鲜奶|牛奶|饮品|饮料|奶昔|咖啡|可可|抹茶|柠檬|椰子|可乐|汽水|\bmilk\b|\btea\b|\bcoffee\b|\blatte\b|\bmocha\b|\bcappuccino\b|\bshake\b|\bdrink\b|\bboba\b|\bjuice\b|\blemonade\b|\bcoke\b|\bpepsi\b|\bwater\b/.test(text);
 }
 function isHotDrink(r){
   const text=[r.it[0],r.it[1],r.groupName||''].join(' ').toLowerCase();
