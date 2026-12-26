@@ -1395,7 +1395,7 @@ function pickedByShop(){
     const list=[];
     s.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{
       const baseK = keyOf(s.id,gi,ii,null);
-      if(m[baseK]>0) list.push({gi,ii,it,q:m[baseK], groupName: g.g});
+      if(m[baseK]>0) list.push({k:baseK,gi,ii,it,q:m[baseK], groupName: g.g});
       const opts = getOpts(baseK, it, g.g);
       if(opts){
         opts.forEach((opt,oIdx)=>{
@@ -1405,7 +1405,7 @@ function pickedByShop(){
             vIt[0] = it[0] + ' (' + opt.en + ')';
             vIt[1] = it[1] + '·' + opt.zh;
             vIt[2] = opt.price;
-            list.push({gi,ii,it:vIt,q:m[optK], groupName: g.g});
+            list.push({k:optK,gi,ii,it:vIt,q:m[optK], groupName: g.g});
           }
         });
       }
@@ -1773,12 +1773,12 @@ function storeOrderName(s){
   return s.name;
 }
 
-function shopText(s,list,zh){
+function shopText(s,list,zh,showUnitPrice=false){
   const lines=['Restaurant: '+storeOrderName(s),'ORDER DETAILS:'];
   let i=1,weigh=false;
-  list.forEach(({gi,ii,it,q,groupName})=>{
+  list.forEach(({gi,ii,it,q,groupName,k:itemKey})=>{
     const k=keyOf(s.id,gi,ii,null);
-    const up=unitPrice(k,it);
+    const up=unitPrice(showUnitPrice && itemKey ? itemKey : k,it);
     let hotStr = '';
     if (groupName && (groupName.includes('热') || groupName.includes('Hot'))) hotStr = ' [Hot]';
     const nm= zh ? (it[0]+'  '+it[1]) : it[0];
@@ -1791,7 +1791,7 @@ function shopText(s,list,zh){
 
     lines.push('【Item '+i+'】'+nm+(it[3]?' (spicy)':'')+hotStr+noteStr);
     if(up==null){ lines.push('  - Qty: '+q+'  |  '+(zh?'按重量/现场价':'by weight / market price')); weigh=true; }
-    else lines.push('  - Qty: '+q);
+    else lines.push('  - Qty: '+q+(showUnitPrice?', Unit: '+fmt(up):''));
     i++;
   });
   if(weigh) lines.push(zh?'（称重项请告知实际重量和价格）':'(Please tell us the weight and price for by-weight items.)');
@@ -1815,7 +1815,15 @@ function perShopText(){
   const head = isZh ?
     `姓名 Name: ${d.name}\n地址 Address: ${d.addr}\n电话 Contact: ${d.phone}\n支付方式 Payment: ${d.pay}\n\n` :
     `Name: ${d.name}\nAddress: ${d.addr}\nContact Number: ${d.phone}\nPayment Method: ${d.pay}\n\n`;
-  const body=pickedByShop().map(b=>head+shopText(b.s,b.list,isZh)).join('\n\n──────────────\n\n');
+  const body=pickedByShop().map(b=>{
+    let subtotal=0, hasUnpriced=false;
+    b.list.forEach(({gi,ii,it,q,k})=>{
+      const up=unitPrice(k||keyOf(b.s.id,gi,ii,null),it);
+      if(up==null) hasUnpriced=true; else subtotal+=up*q;
+    });
+    const subtotalLine='本店小计 Subtotal: ₱'+Math.round(subtotal).toLocaleString()+(hasUnpriced?'（不含称重/时价）':'');
+    return head+shopText(b.s,b.list,isZh,true)+'\n'+subtotalLine;
+  }).join('\n\n──────────────\n\n');
   return body+'\n\nReminder: Please send us a photo of each order receipt. Thank you!';
 }
 
