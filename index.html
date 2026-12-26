@@ -2919,7 +2919,7 @@ const PREVIEW_TITLES={
 };
 function previewText(type,person){
   if(type==='order') return orderText(langMode!=='en');
-  if(type==='shop') return perShopText();
+  if(type==='shop') return shopSummaryPreviewText();
   if(type==='person') return allByPersonText();
   if(type==='split') return splitText();
   if(type==='personOne') return singlePersonText(person||'');
@@ -2958,6 +2958,9 @@ function syncPreviewAfterRender(){
   const text=previewText(previewState.type,previewState.person);
   previewState.text=text; $('prev').textContent=text;
 }
+document.addEventListener('input',e=>{
+  if(previewState.type==='shop'&&e.target.matches('#blocks .pin')) syncPreviewAfterRender();
+});
 function enhancePreviewButtons(){
   document.querySelectorAll('#blocks [data-copyp]').forEach(b=>{
     const p=b.dataset.copyp;
@@ -3180,6 +3183,88 @@ window.shopText=function(s,list,zh,includeDrinkOwner=true){
   if(unbound.length) lines.push('⚠️ Unbound add-ons / 未绑定加料（发送前请先在点单页绑定到对应饮品）: '+unbound.join('；'));
   const nt=noteLine(zh); if(nt) lines.push('Note: '+nt);
   return lines.join('\n');
+};
+function shopSummaryPreviewText(){
+  const d=info();
+  const zh=langMode!=='en';
+  const amount=n=>'₱'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+  const head=zh
+    ? `姓名 Name: ${d.name}\n地址 Address: ${d.addr}\n电话 Contact: ${d.phone}\n支付方式 Payment: ${d.pay}\n\n`
+    : `Name: ${d.name}\nAddress: ${d.addr}\nContact Number: ${d.phone}\nPayment Method: ${d.pay}\n\n`;
+  const shops=pickedByShop();
+  if(!shops.length) return '';
+  let grandTotal=0;
+  const body=shops.map(({s,list})=>{
+    const lines=['Restaurant: '+storeOrderName(s),'ORDER DETAILS:'];
+    let subtotal=0,hasWeigh=false,index=1;
+    list.forEach(entry=>{
+      const {gi,ii,it,q,groupName}=entry;
+      const k=entry.k||keyOf(s.id,gi,ii,null);
+      const up=unitPrice(k,it);
+      const owners=findExtraOwnersForParent(k);
+      let extrasTotal=0,hasUnpricedExtra=false;
+      owners.forEach(({ex})=>{
+        Object.entries((ex&&ex.toppings)||{}).forEach(([tk,extraQ])=>{
+          const extra=itemByKey(tk);
+          if(!extra) return;
+          const extraPrice=unitPrice(tk,extra.it);
+          if(extraPrice==null) hasUnpricedExtra=true;
+          else extrasTotal+=extraPrice*extraQ;
+        });
+      });
+      const lineTotal=(up==null?0:up*q)+extrasTotal;
+      subtotal+=lineTotal;
+      if(up==null||hasUnpricedExtra) hasWeigh=true;
+
+      let displayEn=it[0],displayZh=it[1]||'';
+      if(entry.optIdx!=null){
+        const baseIt=s.groups[gi]&&s.groups[gi].items[ii];
+        const options=getOpts(keyOf(s.id,gi,ii,null),baseIt,groupName)||[];
+        const option=options[entry.optIdx];
+        if(baseIt&&option){
+          displayEn=baseIt[0]+' ('+option.en+')';
+          const baseZh=String(baseIt[1]||'').split('·')[0].trim();
+          displayZh=baseZh?(baseZh+' · '+option.zh):option.zh;
+        }
+      }
+      const name=zh?(displayEn+'  '+displayZh).trim():displayEn;
+      const hot=groupName&&/热|Hot/i.test(groupName)?' [Hot]':'';
+      const priceText=up==null?(zh?'称重/现场价':'by weight / market price'):amount(up);
+      let lineText=up==null?(zh?'待定':'Pending'):amount(lineTotal);
+      if(up==null&&extrasTotal>0) lineText+=(zh?'（已计加料 ':' (add-ons included ')+amount(extrasTotal)+(zh?'）':')');
+      if(up!=null&&hasUnpricedExtra) lineText+=(zh?'（另有加料待定）':' (additional add-on price pending)');
+      lines.push(index+'. ['+s.name+'] '+name+(it[3]?' (spicy)':'')+hot+' ×'+q
+        +' — '+(zh?'单价 ':'Unit ')+priceText+' · '+(zh?'行小计 ':'Line subtotal ')+lineText);
+
+      people.forEach(p=>{
+        const note=itemNotes[p+'|'+k];
+        if(note) lines.push('  - Note: '+note);
+      });
+      owners.forEach(({ex})=>{
+        const options=[];
+        if(ex.sweet) options.push(ex.sweet);
+        if(ex.ice) options.push(ex.ice);
+        if(options.length) lines.push('  - Options: '+options.join('；'));
+        Object.entries((ex&&ex.toppings)||{}).forEach(([tk,extraQ])=>{
+          const extra=itemByKey(tk);
+          if(!extra) return;
+          const extraPrice=unitPrice(tk,extra.it);
+          const extraName=zh?(extra.it[1]||extra.it[0]):(extra.it[0]||extra.it[1]);
+          const unitText=extraPrice==null?(zh?'称重/现场价':'by weight / market price'):amount(extraPrice);
+          const totalText=extraPrice==null?(zh?'待定':'Pending'):amount(extraPrice*extraQ);
+          lines.push('  - '+(zh?'加料':'Add-on')+': '+extraName+' ×'+extraQ+' | '+(zh?'单价':'Unit price')+': '+unitText+' | '+(zh?'小计':'Subtotal')+': '+totalText);
+        });
+      });
+      index++;
+    });
+    const nt=noteLine(zh);
+    if(nt) lines.push('Note: '+nt);
+    lines.push((zh?'店铺小计':'Shop subtotal')+': '+amount(subtotal)+(hasWeigh?(zh?'（含待定项）':' (includes pending items)'):''));
+    grandTotal+=subtotal;
+    return head+lines.join('\n');
+  }).join('\n\n──────────────\n\n');
+  return body+'\n\n'+(zh?'所有店铺合计':'Grand total')+': '+amount(grandTotal)
+    +'\n\nReminder: Please send us a photo of each order receipt. Thank you!';
 };
 function parseFlavorList(it){
   if(!it) return null;
