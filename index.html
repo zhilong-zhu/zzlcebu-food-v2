@@ -855,6 +855,175 @@ const DEFAULT_MENU = [
 }
 ];
 
+const acapulcoGroup = (name, rows) => ({
+  g: name,
+  items: rows.map(([en, zh, price, spicy, desc = '']) => [
+    en,
+    zh,
+    price,
+    spicy === '是' ? 1 : 0,
+    [spicy === '待确认' ? '辣味待确认' : '', desc].filter(Boolean).join('；')
+  ])
+});
+
+const UPDATED_ACAPULCO_MENU = {
+  id: 'acapulco',
+  name: 'Al Fresco',
+  sub: 'Acapulco · 海鲜',
+  image: 'ACAPUCLO2.jpg',
+  groups: [
+    acapulcoGroup('Al Fresco Favorites', [
+      ['Pork Sisig', '铁板碎猪肉', 295, '待确认'],
+      ['Lumpia', '春卷', 275, '否'],
+      ['Grilled Pork Belly', '烤五花肉', 385, '待确认'],
+      ['Bicol Express', '比科尔辣猪肉', 345, '是', '菲律宾经典辣菜'],
+      ['Sweet & Sour Pork', '糖醋猪肉', 355, '否'],
+      ['Pork Caldereta', '番茄炖猪肉', 365, '待确认'],
+      ['Humba na Pata', '红烧猪肘', 595, '否'],
+      ['Baby Back Ribs', '小猪肋排', 615, '待确认'],
+      ['Crispy Pata', '脆皮猪肘', 695, '否'],
+      ['Pancit Guisado', '炒米粉', 275, '待确认'],
+      ['Bami', '巴米炒面', 275, '待确认'],
+      ['Chow Mein', '炒面', 295, '待确认'],
+      ['Chicken Pinakbet', '杂蔬炖鸡', 275, '待确认'],
+      ['Chop Suey', '杂烩菜', 275, '待确认'],
+      ['Ensaladang Talong', '茄子沙拉', 215, '否'],
+      ['Ginisang Sitaw at Kalabasa', '炒豆角南瓜', 215, '待确认'],
+      ['Eggplant w/ Ground Pork', '肉末茄子', 345, '待确认'],
+      ['Sesame Chicken', '芝麻鸡', 325, '待确认'],
+      ['Chicken Teriyaki', '照烧鸡肉', 375, '否'],
+      ['Cordon Bleu', '蓝带鸡肉卷', 465, '否'],
+      ['Thai Chicken Curry', '泰式咖喱鸡', 325, '是', '咖喱风味'],
+      ["Gen Tao's Chicken", '左宗棠鸡', 325, '待确认'],
+      ['Chicken Wings', '鸡翅', 305, '待确认', '可选Buffalo / Honey Parmesan'],
+      ['Battered Chicken', '香酥鸡块', 345, '否'],
+      ['Garlic Rice', '蒜香米饭', 210, '否', '6人份'],
+      ['Cup Rice', '小碗米饭', 40, '否'],
+      ['Shanghai Rice', '上海炒饭', 240, '待确认'],
+      ['Pork Shanghai', '猪肉春卷', 375, '待确认'],
+      ['Shrimp Fried Rice', '虾仁炒饭', 395, '待确认'],
+      ['Squid Rice', '鱿鱼炒饭', 425, '待确认'],
+      ['Ginisang Monggo', '炒绿豆', 325, '待确认'],
+      ['Native Chicken Tinola', '本土鸡汤', 415, '否', '清汤'],
+      ['Pork Sinigang', '猪肉酸汤', 395, '待确认', '酸汤风味'],
+      ['Beef Pochero', '番茄炖牛肉', 735, '否'],
+      ['Nilagang Baboy', '清炖猪肉', 395, '否'],
+      ['Lomi', '浓粗面', 375, '待确认'],
+      ['Nilagang Pork Pata', '清炖猪肘', 595, '否'],
+      ['Mongolian Beef', '蒙古牛肉', 375, '待确认'],
+      ['Beef Broccoli', '西兰花牛肉', 385, '待确认', '已按新版修正价格'],
+      ['Beef Szechuan', '川味牛肉', 395, '是'],
+      ['Carbonara - Chicken', '鸡肉卡邦尼意面', 395, '否', '奶油'],
+      ['Carbonara - Shrimp', '虾仁卡邦尼意面', 395, '否', '奶油'],
+      ['Pasta Alfredo', '阿尔弗雷多奶油意面', 395, '否'],
+      ['Filipino Spaghetti', '菲律宾肉酱意面', 325, '待确认', '甜口肉酱'],
+      ['Seafood Marinara', '海鲜番茄意面', 395, '待确认'],
+      ['Lasagna', '千层面', 395, '待确认']
+    ]),
+    acapulcoGroup('Western Fusion', [
+      ['Pepperoni Pizza', '萨拉米披萨', 485, '待确认'],
+      ['Margherita Pizza', '玛格丽特披萨', 485, '否'],
+      ['12 inch Thin Crust Pizza (Quattro Formaggi)', '12寸薄底四奶酪披萨', 495, '否'],
+      ['Hawaiian Pizza', '夏威夷披萨', 485, '否', '菠萝火腿'],
+      ['Seafood Pizza', '海鲜披萨', 495, '待确认'],
+      ['French Fries', '薯条', 165, '否'],
+      ['Shrimp Cocktail', '鲜虾杯', 235, '待确认'],
+      ['Nachos', '墨西哥玉米片', 265, '待确认'],
+      ['Chicken Quesadillas', '鸡肉芝士薄饼', 345, '待确认'],
+      ['Fish & Chips', '炸鱼薯条', 295, '否'],
+      ['Chicken Tenders', '鸡柳', 355, '否'],
+      ['Cheesesticks', '芝士条', 265, '否'],
+      ['Glamburger Steak', '豪华汉堡排', 335, '待确认'],
+      ['Garden Salad', '田园沙拉', 225, '否'],
+      ['Greek Salad', '希腊沙拉', 245, '否'],
+      ['Onion Rings', '洋葱圈', 195, '否'],
+      ['Ribeye Steak', '肋眼牛排', 599, '待确认'],
+      ['Angus Beef Burger w/ Fries', '安格斯牛肉汉堡配薯条', 395, '待确认'],
+      ['Al Fresco Beef Burger', '本店招牌牛肉汉堡', 395, '待确认']
+    ]),
+    acapulcoGroup('Seafood / Sutukil', [
+      ['Grilled Salmon', '烤三文鱼', 675, '否', '按份'],
+      ['Butterflied Calamari', '开背炸鱿鱼', 345, '待确认'],
+      ['Kinilaw', '菲律宾生腌鱼', 345, '是', '酸腌生食'],
+      ['Squid Calamari', '炸鱿鱼圈', 365, '待确认'],
+      ['Shrimp Gambas', '蒜香辣椒虾', 365, '是'],
+      ['Shrimp Sinigang', '鲜虾酸汤', 365, '待确认', '酸汤'],
+      ['Tinola Halaan', '蛤蜊清汤', 235, '否'],
+      ['Lapulapu Fish', '石斑鱼', null, '待确认', '可选糖醋，最低起订350g；按规格计价'],
+      ['Steamed Fish', '清蒸鱼', null, '否', '称重计价，最低起订350g'],
+      ['Grilled Squid', '烤鱿鱼', null, '待确认', '称重计价，最低起订350g'],
+      ['Grilled / Baked Scallops', '烤/焗扇贝', null, '待确认', '称重计价，最低起订350g'],
+      ['Grilled Shrimp', '烤虾', null, '待确认', '称重计价，最低起订350g'],
+      ['Garlic Butter Shrimp', '蒜香黄油虾', null, '否', '称重计价，最低起订350g'],
+      ['Honey Glazed Shrimp', '蜂蜜 glaze 虾', null, '否', '称重计价，最低起订350g'],
+      ['Grilled Tuna Panga', '烤金枪鱼下巴', 365, '待确认'],
+      ['Squid Adobo', '阿斗波鱿鱼', 365, '待确认', '菲律宾卤汁'],
+      ['Grilled Tuna Belly', '烤金枪鱼腹', null, '待确认', '称重计价，最低起订350g'],
+      ['Sweet Chili Crabs', '甜辣酱螃蟹', null, '是', '称重计价，最低起订350g'],
+      ['Deep Fried Bangus', '炸虱目鱼', null, '待确认', '称重计价，最低起订350g']
+    ]),
+    acapulcoGroup('海鲜单品基准价（左侧价目表）', [
+      ['Halaan', '蛤蜊', 325, '否', '按份'],
+      ['Scallops', '扇贝', 285, '待确认', '250g'],
+      ['Bangus', '虱目鱼', 345, '待确认', '250g'],
+      ['Rock Lobster', '岩龙虾', 495, '待确认', '500g'],
+      ['Curacha Lobster', '库拉查龙虾', 995, '待确认', '500g'],
+      ['Mudcrab', '青蟹', 1650, '待确认', '500g'],
+      ['Fish', '普通鱼', 345, '待确认', '250g'],
+      ['Squid', '鱿鱼', 365, '待确认', '250g'],
+      ['Tuna Belly', '金枪鱼腹', 365, '待确认', '250g'],
+      ['Tuna Panga', '金枪鱼下巴', 365, '待确认', '250g'],
+      ['Shrimp Panlao', 'Panlao 虾', 365, '待确认', '250g']
+    ]),
+    acapulcoGroup('Desserts', [
+      ['Halo Halo', '哈啰哈啰冰沙', 235, '否', '菲律宾甜品'],
+      ['Leche Flan', '焦糖布丁', 175, '否'],
+      ['Frozen Mango Float', '芒果奶油蛋糕', 195, '否'],
+      ['Vanilla Brownies', '香草布朗尼', 245, '否'],
+      ['Banana Split', '香蕉船', 245, '否'],
+      ['Nutella Banana Crepe', '榛子酱香蕉可丽饼', 245, '否']
+    ]),
+    acapulcoGroup('Juices & Shakes', [
+      ['Fresh Coconut', '新鲜椰子水', 80, '否'],
+      ['Sola', '苏打水', 70, '否'],
+      ['1L Water', '1升瓶装水', 40, '否'],
+      ['Mineral Water', '矿泉水', 15, '否'],
+      ['House Blend Iced Tea', '招牌冰茶', 245, '否', '扎壶'],
+      ['Classic Lemonade', '经典柠檬水', 255, '否', '扎壶'],
+      ['Pink Lemonade', '粉色柠檬水', 245, '否', '扎壶'],
+      ['Raspberry Iced Tea', '树莓冰茶', 255, '否', '扎壶'],
+      ['Four Seasons', '四季果汁', 255, '否', '扎壶'],
+      ['Cucumber Quencher', '黄瓜特调', 255, '否', '扎壶'],
+      ['Banana', '香蕉奶昔', 145, '否'],
+      ['Green Mango', '青芒果汁', 155, '待确认'],
+      ['Mango', '芒果汁', 155, '否'],
+      ['Watermelon', '西瓜汁', 155, '否', '时令'],
+      ['Avocado Smoothie', '牛油果奶昔', 155, '否']
+    ]),
+    acapulcoGroup('Hot & Cold Coffee', [
+      ['Café Mocha', '摩卡', 140, '否'],
+      ['Cappuccino', '卡布奇诺', 140, '否'],
+      ['Latte', '拿铁', 130, '否'],
+      ['Brewed Coffee', '手冲黑咖啡', 90, '否'],
+      ['Hot Chocolate', '热巧克力', 110, '否'],
+      ['Hot Tea', '热茶', 170, '否', '3人份'],
+      ['Thai Milk Tea', '泰式奶茶', 150, '否']
+    ]),
+    acapulcoGroup('Alcoholic & Other Beverages', [
+      ['Corona', '科罗娜啤酒', 225, '否'],
+      ['Heineken', '喜力啤酒', 245, '否'],
+      ['Jack & Coke in Can', '杰克丹尼可乐调酒', 195, '否', '罐装'],
+      ['Smirnoff Mule', '斯米诺骡子', 195, '否'],
+      ['Jack Daniel’s', '杰克丹尼', 155, '否'],
+      ['San Miguel Products', '生力系列啤酒', null, '否', '价格区间80~90；按规格'],
+      ['Coke / Products in Can', '罐装汽水', 30, '否', '可乐类罐装']
+    ])
+  ]
+};
+
+const acapulcoDefaultIndex = DEFAULT_MENU.findIndex(store => store.id === 'acapulco');
+if (acapulcoDefaultIndex >= 0) DEFAULT_MENU[acapulcoDefaultIndex] = UPDATED_ACAPULCO_MENU;
+
 const MENU_KEY='k_menu_v12', ACTUAL_KEY='k_actual', LANG_KEY='k_lang', PAID_KEY='k_paid', EXTRA_FEES_KEY='k_extra_fees_v1', CHANGE_SETTLEMENT_KEY='k_change_settlement_v1';
 const PP_KEY='k_pp', INFO_KEY='k_info', AA_KEY='k_aa', HIST_KEY='k_hist', PEOPLE_KEY='k_people', CUR_KEY='k_cur', FEE_KEY='k_fee', REALPRICE_KEY='k_realprice';
 
@@ -864,6 +1033,15 @@ let MENU = (()=>{
   if(Array.isArray(cached)&&cached.length){
     const existingIds=new Set(cached.map(s=>s&&s.id).filter(Boolean));
     DEFAULT_MENU.forEach(s=>{ if(s&&s.id&&!existingIds.has(s.id)) cached.push(JSON.parse(JSON.stringify(s))); });
+    const acapulcoIndex=cached.findIndex(s=>s&&s.id==='acapulco');
+    const acapulcoMigrationKey='k_acapulco_menu_v2';
+    if(acapulcoIndex>=0&&localStorage.getItem(acapulcoMigrationKey)!=='1'){
+      cached[acapulcoIndex]=JSON.parse(JSON.stringify(UPDATED_ACAPULCO_MENU));
+      try{
+        localStorage.setItem(MENU_KEY,JSON.stringify(cached));
+        localStorage.setItem(acapulcoMigrationKey,'1');
+      }catch(e){}
+    }
     const storedGaisano=cached.find(s=>s&&s.id==='gaisano');
     const defaultGaisano=DEFAULT_MENU.find(s=>s&&s.id==='gaisano');
     if(storedGaisano&&defaultGaisano&&(storedGaisano.name!==defaultGaisano.name||storedGaisano.sub!==defaultGaisano.sub)){
