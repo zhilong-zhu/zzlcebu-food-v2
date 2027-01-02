@@ -897,6 +897,100 @@ const DEFAULT_MENU = [
 }
 ];
 
+const ohYangGroup = (name, rows) => ({
+  g: name,
+  items: rows.map(([en, zh, price, spicy, desc = '']) => [
+    en,
+    zh,
+    price,
+    spicy === '是' ? 1 : 0,
+    [spicy === '待确认' ? '辣味待确认' : '', desc].filter(Boolean).join('；')
+  ])
+});
+
+const OH_YANG_MENU = {
+  id: 'ohyang',
+  name: 'Oh Yang',
+  sub: 'Noodles · Sushi · V CHICKEN',
+  image: '',
+  groups: [
+    ohYangGroup('Noodles 面条', [
+      ['Seafood Noodles', '海鲜面', 169, '待确认'],
+      ['Beef Noodles', '牛肉面', 169, '待确认'],
+      ['Pork Rib Noodles', '肋排面', 159, '待确认']
+    ]),
+    ohYangGroup('Signature Fried Rice 特色炒饭', [
+      ['Beef Fried Rice', '牛肉炒饭', 119, '待确认'],
+      ['Pork Rib Fried Rice', '肋排炒饭', 119, '待确认'],
+      ['Golden Fried Rice', '黄金炒饭', 89, '待确认'],
+      ['Fried Rice w/ Siomai', '烧卖配炒饭', 109, '待确认'],
+      ['Fried Rice w/ Spring Rolls', '春卷配炒饭', 109, '待确认']
+    ]),
+    ohYangGroup('Sides & Snacks 小食点心', [
+      ['Sushi Selection', '寿司拼盘', 20, '待确认', '单品自选，起价₱20'],
+      ['Pan-Fried Dumplings', '煎饺', 79, '待确认', '3pcs'],
+      ['Siomai', '烧卖', 59, '待确认', '5pcs；另有10pcs售价₱109'],
+      ['Spring Rolls', '春卷', 59, '待确认', '5pcs；另有10pcs售价₱109']
+    ]),
+    ohYangGroup('Add-ons 加料', [
+      ['Fried Egg', '煎蛋', 20, '否', 'per pc'],
+      ['Siomai', '烧卖', 20, '待确认', '2pc'],
+      ['Beef Ball', '牛肉丸', 20, '待确认', 'per pc'],
+      ['Lobster Ball', '龙虾丸', 20, '待确认', 'per pc'],
+      ['Fish Roe Ball', '鱼籽丸', 20, '待确认', 'per pc'],
+      ['Golden Fishball', '黄金鱼丸', 20, '待确认', 'per pc'],
+      ['Singapore Fishball', '新加坡鱼丸', 20, '待确认', 'per pc']
+    ]),
+    ohYangGroup('Drinks 饮品', [
+      ['Bottled Water', '瓶装水', 20, '否'],
+      ['Coke / Royal', '可乐 / Royal 饮料', 35, '否']
+    ]),
+    ohYangGroup('Sushi 单品寿司', [
+      ['Floss Salad', '肉松沙拉寿司', 20, '待确认'],
+      ['Spicy Pork Floss', '香辣猪肉松寿司', 20, '是'],
+      ['Mango', '芒果寿司', 25, '否'],
+      ['Spicy Beef Seaweed', '香辣海苔牛肉寿司', 25, '是'],
+      ['Beef Sushi', '牛肉寿司', 25, '待确认'],
+      ['Kimchi Sushi', '泡菜寿司', 25, '是'],
+      ['Ham Corn', '火腿玉米寿司', 25, '否'],
+      ['Buldak Sushi', '火鸡辣寿司', 25, '是'],
+      ['Crab Stick Salad', '蟹棒沙拉寿司', 25, '待确认'],
+      ['Teddy Sushi', 'Teddy 寿司', 25, '待确认'],
+      ['Tobiko', '飞鱼籽寿司', 25, '否'],
+      ['Tobiko Corn', '飞鱼籽玉米寿司', 25, '否'],
+      ['Tuna Salad', '金枪鱼沙拉寿司', 30, '待确认'],
+      ['Crab Mayo', '蟹棒蛋黄酱寿司', 35, '否'],
+      ['Ham & Cheese', '火腿芝士寿司', 35, '否'],
+      ['Strawberry sushi', '草莓寿司', 35, '否'],
+      ['Pistachio sushi', '开心果寿司', 35, '否'],
+      ['Crab Egg Mayo Sushi', '蟹籽蛋黄酱寿司', 35, '否'],
+      ['Taiwan Sausage', '台湾香肠寿司', 35, '待确认'],
+      ['Cheesy Floss Rice Ball', '芝士肉松饭团', 40, '待确认'],
+      ['Spicy Crab Buldak', '香辣蟹火鸡寿司', 40, '是'],
+      ['Panda Crab', '熊猫蟹寿司', 40, '待确认'],
+      ['Panda Sushi', '熊猫寿司', 40, '待确认'],
+      ['Kitty Sushi', 'Kitty 寿司', 40, '待确认'],
+      ['Duck Sushi', '小黄鸭寿司', 40, '待确认'],
+      ['Spicy Cheese Buldak', '香辣芝士火鸡寿司', 40, '是'],
+      ['EEL Sushi', '鳗鱼寿司', 45, '待确认'],
+      ['Dynamite Shrimp', '爆虾寿司', 45, '待确认'],
+      ['Cheese Crab', '芝士蟹寿司', 45, '待确认'],
+      ['Popsicle Sushi', '冰棍寿司', 50, '待确认']
+    ]),
+    ohYangGroup('V CHICKEN Series', [
+      ['Boneless Chicken 100g', '无骨鸡排 100g', 70, '待确认', '+₱20 可加一份米饭'],
+      ['Boneless Chicken 200g', '无骨鸡排 200g', 139, '待确认', '+₱20 可加一份米饭'],
+      ['Taiwan Chicken Curry', '台湾鸡肉咖喱饭', 139, '待确认'],
+      ['Taiwan Humba', '台湾 Humba 卤肉饭', 129, '待确认'],
+      ['Taiwan Beef Curry', '台湾牛肉咖喱饭', 139, '待确认'],
+      ['Extra Rice', '追加米饭', 10, '否'],
+      ['Drink Upgrade', '升级饮料', 10, '否', '套餐加价']
+    ])
+  ]
+};
+
+DEFAULT_MENU.push(OH_YANG_MENU);
+
 const acapulcoGroup = (name, rows) => ({
   g: name,
   items: rows.map(([en, zh, price, spicy, desc = '']) => [
@@ -3182,6 +3276,12 @@ function isDrinkParent(r){
   const text=[r.it[0],r.it[1],group,r.it[4]||''].join(' ').toLowerCase();
   return /奶茶|水果茶|酸奶|鲜榨|鲜奶|牛奶|饮品|饮料|奶昔|咖啡|可可|抹茶|柠檬|椰子|可乐|汽水|\bmilk\b|\btea\b|\bcoffee\b|\blatte\b|\bmocha\b|\bcappuccino\b|\bshake\b|\bdrink\b|\bboba\b|\bjuice\b|\blemonade\b|\bcoke\b|\bpepsi\b|\bwater\b/.test(text);
 }
+function isOhYangMainDish(r){
+  return !!r&&r.st&&r.st.id==='ohyang'&&/^(Noodles|Signature Fried Rice)/.test(r.groupName||'');
+}
+function isOhYangAddon(r){
+  return !!r&&r.st&&r.st.id==='ohyang'&&/^Add-ons/.test(r.groupName||'');
+}
 function isHotDrink(r){
   const text=[r.it[0],r.it[1],r.groupName||''].join(' ').toLowerCase();
   return /热饮|热卡布|热可可|热抹茶|hot drink|cappuccino \(h|cocoa \(h|matcha \(h/.test(text);
@@ -3214,9 +3314,11 @@ function enhanceBlocks(){
     if(row.dataset.cnvExtra==='1') return;
     const pk=parentFromEl(row); if(!pk) return;
     const r=itemByKey(pk.k); if(!r) return;
-    const candidates=findToppingCandidates(r.st);
-    const drink=isDrinkParent(r);
-    if(!drink && !candidates.length) return;
+    const addonProduct=isOhYangAddon(r);
+    const ohYangMain=isOhYangMainDish(r);
+    const drink=isDrinkParent(r)&&r.st.id!=='ohyang';
+    const candidates=addonProduct||r.st.id==='ohyang'&&!ohYangMain?[]:findToppingCandidates(r.st);
+    if(!drink && !candidates.length && !addonProduct) return;
     row.dataset.cnvExtra='1';
     const box=row.querySelector('.i');
     if(box){
@@ -3229,7 +3331,7 @@ function enhanceBlocks(){
         b.dataset.topPerson=pk.person; b.dataset.topParent=pk.k; box.appendChild(b);
       }
       if(/加料|Sinkers|Toppings/i.test(r.groupName||'')){
-        const b=document.createElement('button'); b.type='button'; b.className='cnv-bind-add'; b.textContent='🔗 绑定到奶茶';
+        const b=document.createElement('button'); b.type='button'; b.className='cnv-bind-add'; b.textContent=r.st.id==='ohyang'?'🔗 绑定到主品':'🔗 绑定到奶茶';
         b.dataset.bindPerson=pk.person; b.dataset.bindTopping=pk.k; box.appendChild(b);
       }
     }
@@ -3306,7 +3408,7 @@ function mergeExtra(a,b){
   Object.entries(b.toppings||{}).forEach(([tk,q])=>{ d.toppings[tk]=(d.toppings[tk]||0)+q; });
   return d;
 }
-function drinkCandidatesForBind(person){
+function drinkCandidatesForBind(person,storeId){
   const out=[]; const sources=[];
   if(person==='__PENDING__'){
     sources.push({person:'__PENDING__',pp:perPerson.__PENDING__||{}});
@@ -3316,29 +3418,38 @@ function drinkCandidatesForBind(person){
   }
   sources.forEach(src=>Object.keys(src.pp).forEach(k=>{
     const r=itemByKey(k);
-    if(r&&isDrinkParent(r)&&src.pp[k]>0) out.push({person:src.person,k,q:src.pp[k],label:parentName(k)});
+    const canBind=storeId==='ohyang'?isOhYangMainDish(r):isDrinkParent(r)&&r.st.id!=='ohyang';
+    if(r&&canBind&&src.pp[k]>0&&(storeId!=='ohyang'||r.st.id==='ohyang')) out.push({person:src.person,k,q:src.pp[k],label:parentName(k)});
   }));
   return out;
 }
 function openToppingAttachPicker(sid,gi,ii){
-  const tk=keyOf(sid,gi,ii,null); const tr=itemByKey(tk); const candidates=drinkCandidatesForBind(ensurePerson());
-  if(!candidates.length){ toast('请先加一杯奶茶/饮品，再选择加料'); return; }
-  $('pickpanel').innerHTML='<div class="picktitle">把「'+escHtml(tr?tr.it[1]||tr.it[0]:tk)+'」加到哪一杯？</div>'
-    +candidates.map(c=>'<button type="button" class="cnv-extra-pick" data-attach-person="'+escHtml(c.person)+'" data-attach-parent="'+escHtml(c.k)+'"><span class="cnv-pick-main"><span>'+escHtml(c.person==='__PENDING__'?'待分配':c.person)+' · '+escHtml(c.label)+'</span><small class="cnv-pick-sub">点击绑定到这一杯</small></span><span>×'+c.q+'</span></button>').join('')
+  const tk=keyOf(sid,gi,ii,null); const tr=itemByKey(tk); const person=ensurePerson(); const candidates=drinkCandidatesForBind(person,sid); const allowStandalone=sid==='ohyang';
+  if(!allowStandalone&&!candidates.length){ toast('请先加一杯奶茶/饮品，再选择加料'); return; }
+  const name=tr?tr.it[1]||tr.it[0]:tk;
+  $('pickpanel').innerHTML='<div class="picktitle">'+(allowStandalone?'选择「'+escHtml(name)+'」的添加方式':'把「'+escHtml(name)+'」加到哪一杯？')+'</div>'
+    +(allowStandalone?'<button type="button" class="cnv-extra-pick" id="cnvStandaloneAddon"><span class="cnv-pick-main"><span>单独下单</span><small class="cnv-pick-sub">作为独立菜品加入订单</small></span><span>₱'+(tr&&tr.it[2]!=null?tr.it[2]:'时价')+'</span></button>':'')
+    +candidates.map(c=>'<button type="button" class="cnv-extra-pick" data-attach-person="'+escHtml(c.person)+'" data-attach-parent="'+escHtml(c.k)+'"><span class="cnv-pick-main"><span>'+escHtml(c.person==='__PENDING__'?'待分配':c.person)+' · '+escHtml(c.label)+'</span><small class="cnv-pick-sub">'+(allowStandalone?'点击绑定到主品':'点击绑定到这一杯')+'</small></span><span>×'+c.q+'</span></button>').join('')
     +'<div style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center">点空白处取消</div>';
   $('pickmask').classList.add('on');
+  if(allowStandalone) $('cnvStandaloneAddon').onclick=()=>{
+    $('pickmask').classList.remove('on');
+    addOne(person,tk,1);
+    toast('已单独加入订单');
+  };
   $('pickpanel').querySelectorAll('[data-attach-parent]').forEach(btn=>btn.onclick=()=>{
     const targetPerson=btn.dataset.attachPerson,targetK=btn.dataset.attachParent;
     const ex=ensureExtra(targetPerson,targetK); ex.toppings[tk]=(ex.toppings[tk]||0)+1; saveExtras();
     $('pickmask').classList.remove('on'); renderBlocks(); refreshSums(); updateBottomBar(); updateAA(); updateHeaderCount();
-    toast('已绑定到对应奶茶');
+    toast(allowStandalone?'已绑定到主品':'已绑定到对应奶茶');
   });
 }
 function openBindToppingPicker(person,tk){
-  const candidates=drinkCandidatesForBind(person);
-  if(!candidates.length){ toast('请先加一杯奶茶/饮品，再绑定加料'); return; }
   const tr=itemByKey(tk);
-  $('pickpanel').innerHTML='<div class="picktitle">把独立加料「'+escHtml(tr?tr.it[1]||tr.it[0]:tk)+'」绑定到哪一杯？</div>'
+  const storeId=tr&&tr.st.id;
+  const candidates=drinkCandidatesForBind(person,storeId);
+  if(!candidates.length){ toast(storeId==='ohyang'?'请先添加 Oh Yang 面条或炒饭':'请先加一杯奶茶/饮品，再绑定加料'); return; }
+  $('pickpanel').innerHTML='<div class="picktitle">把独立加料「'+escHtml(tr?tr.it[1]||tr.it[0]:tk)+'」绑定到哪个主品？</div>'
     +candidates.map(c=>'<button type="button" class="cnv-extra-pick" data-bind-target-person="'+escHtml(c.person)+'" data-bind-target-parent="'+escHtml(c.k)+'"><span class="cnv-pick-main"><span>'+escHtml(c.person==='__PENDING__'?'待分配':c.person)+' · '+escHtml(c.label)+'</span><small class="cnv-pick-sub">点击把独立加料移到这一杯</small></span><span>×'+c.q+'</span></button>').join('')
     +'<div style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center">点空白处取消</div>';
   $('pickmask').classList.add('on');
