@@ -1302,8 +1302,22 @@ function reconcileMenuState(oldMenu,newMenu){
   itemNotes=remapPersonKeys(itemNotes);
   let storedExtras={};
   try{ storedExtras=JSON.parse(localStorage.getItem('k_line_extras_v1')||'{}'); }catch(e){}
-  const extras=remapPersonKeys(storedExtras);
+  const extras=Object.entries(storedExtras||{}).reduce((mapped,[key,value])=>{
+    const divider=key.indexOf('|');
+    const itemKey=divider>=0?key.slice(divider+1):key;
+    const newKey=remapMenuItemKey(itemKey,oldMenu,newMenu);
+    if(newKey==null) return mapped;
+    const extra=value&&typeof value==='object'?JSON.parse(JSON.stringify(value)):{toppings:{}};
+    extra.toppings=Object.entries(extra.toppings||{}).reduce((toppings,[toppingKey,quantity])=>{
+      const newToppingKey=remapMenuItemKey(toppingKey,oldMenu,newMenu);
+      if(newToppingKey!=null) toppings[newToppingKey]=(Number(toppings[newToppingKey])||0)+(Number(quantity)||0);
+      return toppings;
+    },{});
+    mapped[divider>=0?key.slice(0,divider+1)+newKey:newKey]=extra;
+    return mapped;
+  },{});
   try{ localStorage.setItem('k_line_extras_v1',JSON.stringify(extras)); }catch(e){}
+  if(window.reloadMenuExtras) window.reloadMenuExtras();
   savePP();
   saveRealPrice();
   saveItemNotes();
@@ -1655,6 +1669,7 @@ function deleteTemporaryStore(storeId){
   }catch(e){}
   MENU=MENU.filter(item=>item.id!==storeId);
   editMenuSnapshot=editMenuSnapshot.filter(item=>item.id!==storeId);
+  if(window.reloadMenuExtras) window.reloadMenuExtras();
   savePP();
   saveRealPrice();
   saveItemNotes();
@@ -2475,7 +2490,7 @@ $('edExport').onclick=()=>{
 $('edImport').onclick=()=>{
   const f=document.createElement('input'); f.type='file'; f.accept='.json,application/json';
   f.onchange=()=>{ const file=f.files[0]; if(!file) return; const rd=new FileReader();
-    rd.onload=()=>{ try{ const m=JSON.parse(rd.result); if(!Array.isArray(m)||!m.length) throw 0; MENU=m; saveMenu(); editMenuSnapshot=JSON.parse(JSON.stringify(MENU)); renderStores(); renderEdit(); updateHeaderStore(); toast('已导入 '+m.length+' 家店 ✔'); }catch(e){ toast('导入失败：文件格式不对'); } };
+    rd.onload=()=>{ try{ const m=JSON.parse(rd.result); if(!Array.isArray(m)||!m.length||m.some(store=>!store||typeof store.id!=='string'||!store.id||!Array.isArray(store.groups)||store.groups.some(group=>!group||!Array.isArray(group.items)||group.items.some(item=>!Array.isArray(item))))) throw 0; const dropped=reconcileMenuState(editMenuSnapshot,m); MENU=m; if(!MENU.some(store=>store.id===curStore)) curStore=MENU[0].id; saveMenu(); editMenuSnapshot=JSON.parse(JSON.stringify(MENU)); renderStores(); renderEdit(); updateHeaderStore(); renderWho(); updateBottomBar(); updateHeaderCount(); toast(dropped>0?'已导入 '+m.length+' 家店；'+dropped+'份无法对应的点选已移除':'已导入 '+m.length+' 家店 ✔'); }catch(e){ toast('导入失败：文件格式不对'); } };
     rd.readAsText(file); };
   f.click();
 };
@@ -3145,6 +3160,11 @@ function cleanOrphanExtras(){
   });
   if(changed) saveExtras();
 }
+window.reloadMenuExtras=function(){
+  try{ lineExtras=JSON.parse(localStorage.getItem(EXTRA_KEY)||'{}'); }catch(e){ lineExtras={}; }
+  cleanOrphanExtras();
+  saveExtras();
+};
 function findToppingCandidates(st){
   const out=[];
   if(!st || !Array.isArray(st.groups)) return out;
