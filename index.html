@@ -112,10 +112,29 @@ input { min-width: 0; }
 .m-stab { flex: 0 0 auto; padding: 6px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: rgba(255,255,255,0.85); color: var(--muted); font-size: 12.5px; font-weight: 650; white-space: nowrap; }
 .m-stab.on { background: linear-gradient(120deg, #215e45, #123829); border-color: var(--accent-dark); color: #fff; font-weight: 750; }
 
-/* 编辑工具栏 */
-.editbar { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 24px; background: #fff8f0; border-bottom: 1px solid #f0e6dc; max-width: calc(var(--page) + 48px); margin: 0 auto; }
-.editbar button { flex: none; font-size: 12.5px; font-weight: 650; padding: 6px 12px; border-radius: 11px; border: 1px solid #e6dad0; background: #fff; color: #584c44; }
-.editbar button.primary { background: #ff7a45; color: #fff; border-color: #ff7a45; }
+/* 编辑工具栏：保持在吸顶头部中，滚动时操作仍可用 */
+.editbar {
+  width: fit-content; max-width: calc(100% - 32px); display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+  padding: 8px; margin: 0 auto 10px; border: 1px solid rgba(255,255,255,0.86); border-radius: 17px;
+  background: rgba(242,248,244,0.82); color: var(--accent-dark);
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 7px 24px rgba(17,53,39,0.16), inset 0 1px 1px rgba(255,255,255,0.78);
+}
+.editbar button { flex: none; padding: 8px 11px; border: 1px solid rgba(214,228,218,0.95); border-radius: 11px; background: rgba(255,255,255,0.88); color: var(--accent-dark); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.editbar button.primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 3px 10px rgba(29,87,63,0.2); }
+.editbar button.primary:hover { background: var(--accent-dark); }
+.store-temp-tag { flex: 0 0 auto; padding: 2px 6px; border: 1px solid rgba(220, 151, 59, 0.42); border-radius: 7px; background: rgba(255, 239, 211, 0.94); color: #875116; font-size: 10px; font-weight: 800; line-height: 1.3; box-shadow: 0 1px 5px rgba(153, 94, 26, 0.1); }
+.m-stab { display: inline-flex; align-items: center; gap: 6px; }
+.m-stab .store-temp-tag { padding: 2px 5px; }
+.editbar button.danger { border-color: #e7c1b6; background: #fff8f5; color: #9c3d2c; }
+.new-store-mask { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(9, 25, 18, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.new-store-dialog { width: min(440px, 100%); padding: 22px; border: 1px solid rgba(255,255,255,0.9); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg); }
+.new-store-dialog h2 { margin: 0 0 16px; color: var(--accent-dark); font-size: 1.12rem; }
+.new-store-field { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.new-store-field input { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font-size: 14px; }
+.new-store-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.new-store-actions button { padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--accent-dark); font-weight: 700; }
+.new-store-actions .primary { border-color: var(--accent); background: var(--accent); color: #fff; }
 
 /* 主布局 */
 .layout { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 20px 24px 44px; display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -494,11 +513,13 @@ input { min-width: 0; }
 .hbtn { background: var(--ice-green); color: #082016; border: none; border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
 
 /* 编辑菜单表格 */
-.egroup { margin-bottom: 16px; background: #fff; border: 1px solid #e8ddd3; border-radius: 14px; overflow: hidden; }
-.egroup .gh { font-size: 13px; color: #6e6159; font-weight: 750; padding: 10px 14px; background: #faf5ef; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8ddd3; }
-.egroup .gh button { font-size: 11.5px; padding: 4px 10px; border-radius: 9px; border: 1px solid #e2d5c8; background: #fff; color: #e85d24; font-weight: 750; }
-.erow { display: grid; grid-template-columns: 1fr 1fr 66px 1.2fr 26px; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #f4ece4; }
-.erow input { font-size: 12.5px; padding: 6px 8px; border: 1px solid #e4d8cc; border-radius: 8px; min-width: 0; }
+.egroup { margin-bottom: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.egroup .gh { font-size: 13px; color: var(--accent-dark); font-weight: 750; padding: 10px 14px; background: var(--sage-light); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.egroup .gh input { flex: 1; min-width: 0; margin-right: 12px; padding: 5px 7px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: inherit; font: inherit; }
+.egroup .gh input:focus { border-color: #b8d5c1; background: #fff; outline: none; }
+.egroup .gh button { font-size: 11.5px; padding: 4px 10px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--accent); font-weight: 750; }
+.erow { display: grid; grid-template-columns: 1fr 1fr 66px 1.2fr 26px; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--sage-light); }
+.erow input { font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
 .erow .delx { border: none; background: none; color: #d05a5a; font-size: 18px; font-weight: 700; }
 
 .toast { position: fixed; left: 50%; top: 22px; transform: translateX(-50%) translateY(-16px); background: rgba(13, 42, 30, 0.96); color: #fff; padding: 10px 18px; border-radius: 14px; font-size: 13.5px; font-weight: 650; z-index: 120; opacity: 0; transition: all 0.22s ease; pointer-events: none; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2); box-shadow: var(--shadow-lg); }
@@ -518,7 +539,8 @@ input { min-width: 0; }
   .mobile-store-strip { display: flex; }
   .topbar-inner { padding: 10px 16px 6px; }
   .sticky-subbar { padding: 6px 16px 8px; }
-  .editbar { padding: 8px 16px; }
+  .editbar { width: calc(100% - 20px); max-width: 560px; margin: 0 auto 8px; padding: 7px; gap: 5px; }
+  .editbar button { padding: 7px 9px; font-size: 11.5px; }
 }
 @media(max-width: 540px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -567,13 +589,33 @@ input { min-width: 0; }
   </div>
 
   <div class="mobile-store-strip" id="mobileStores"></div>
+  <div class="editbar" id="editbar" style="display:none">
+    <button id="edAddStore" class="primary" type="button">＋ 新增店铺</button>
+    <button id="edDeleteStore" class="danger" type="button" style="display:none">删除临时店</button>
+    <button id="edSave" type="button">💾 保存继续编辑</button>
+    <button id="edSaveReturn" class="primary" type="button">保存并返回点餐</button>
+    <button id="edExport" type="button">⬇ 导出</button>
+    <button id="edImport" type="button">⬆ 导入</button>
+    <button id="edExit" type="button">完成</button>
+  </div>
 </div>
-
-<div class="editbar" id="editbar" style="display:none">
-  <button id="edSave" class="primary">💾 保存菜单</button>
-  <button id="edExport">⬇ 导出</button>
-  <button id="edImport">⬆ 导入</button>
-  <button id="edExit">完成</button>
+<div class="new-store-mask" id="newStoreMask" style="display:none">
+  <form class="new-store-dialog" id="newStoreForm" role="dialog" aria-modal="true" aria-labelledby="newStoreTitle">
+    <h2 id="newStoreTitle">新增店铺</h2>
+    <label class="new-store-field">店铺名称
+      <input id="newStoreName" type="text" maxlength="60" autocomplete="off" required>
+    </label>
+    <label class="new-store-field">副标题（选填）
+      <input id="newStoreSub" type="text" maxlength="80" placeholder="例如：Toledo · 韩餐">
+    </label>
+    <label class="new-store-field">首个菜单分类
+      <input id="newStoreCategory" type="text" maxlength="60" value="菜单" required>
+    </label>
+    <div class="new-store-actions">
+      <button id="newStoreCancel" type="button">取消</button>
+      <button class="primary" type="submit">创建店铺</button>
+    </div>
+  </form>
 </div>
 
 <div class="layout">
@@ -949,18 +991,18 @@ const UPDATED_ACAPULCO_MENU = {
       ['Shrimp Gambas', '蒜香辣椒虾', 365, '是'],
       ['Shrimp Sinigang', '鲜虾酸汤', 365, '待确认', '酸汤'],
       ['Tinola Halaan', '蛤蜊清汤', 235, '否'],
-      ['Lapulapu Fish', '石斑鱼', null, '待确认', '可选糖醋，最低起订350g；按规格计价'],
-      ['Steamed Fish', '清蒸鱼', null, '否', '称重计价，最低起订350g'],
-      ['Grilled Squid', '烤鱿鱼', null, '待确认', '称重计价，最低起订350g'],
-      ['Grilled / Baked Scallops', '烤/焗扇贝', null, '待确认', '称重计价，最低起订350g'],
-      ['Grilled Shrimp', '烤虾', null, '待确认', '称重计价，最低起订350g'],
-      ['Garlic Butter Shrimp', '蒜香黄油虾', null, '否', '称重计价，最低起订350g'],
-      ['Honey Glazed Shrimp', '蜂蜜 glaze 虾', null, '否', '称重计价，最低起订350g'],
+      ['Lapulapu Fish', '石斑鱼', 345, '待确认', '可选糖醋，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Steamed Fish', '清蒸鱼', 345, '否', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Grilled Squid', '烤鱿鱼', 365, '待确认', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Grilled / Baked Scallops', '烤/焗扇贝', 285, '待确认', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Grilled Shrimp', '烤虾', 365, '待确认', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Garlic Butter Shrimp', '蒜香黄油虾', 365, '否', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Honey Glazed Shrimp', '蜂蜜 glaze 虾', 365, '否', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
       ['Grilled Tuna Panga', '烤金枪鱼下巴', 365, '待确认'],
       ['Squid Adobo', '阿斗波鱿鱼', 365, '待确认', '菲律宾卤汁'],
-      ['Grilled Tuna Belly', '烤金枪鱼腹', null, '待确认', '称重计价，最低起订350g'],
-      ['Sweet Chili Crabs', '甜辣酱螃蟹', null, '是', '称重计价，最低起订350g'],
-      ['Deep Fried Bangus', '炸虱目鱼', null, '待确认', '称重计价，最低起订350g']
+      ['Grilled Tuna Belly', '烤金枪鱼腹', 365, '待确认', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Sweet Chili Crabs', '甜辣酱螃蟹', 1650, '是', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。'],
+      ['Deep Fried Bangus', '炸虱目鱼', 345, '待确认', '称重计价，最低起订350g；时价，该价格仅占位，下单以门店实际为准。']
     ]),
     acapulcoGroup('海鲜单品基准价（左侧价目表）', [
       ['Halaan', '蛤蜊', 325, '否', '按份'],
@@ -1015,7 +1057,7 @@ const UPDATED_ACAPULCO_MENU = {
       ['Jack & Coke in Can', '杰克丹尼可乐调酒', 195, '否', '罐装'],
       ['Smirnoff Mule', '斯米诺骡子', 195, '否'],
       ['Jack Daniel’s', '杰克丹尼', 155, '否'],
-      ['San Miguel Products', '生力系列啤酒', null, '否', '价格区间80~90；按规格'],
+      ['San Miguel Products', '生力系列啤酒', 85, '否', '价格区间80~90；按规格；时价，该价格仅占位，下单以门店实际为准。'],
       ['Coke / Products in Can', '罐装汽水', 30, '否', '可乐类罐装']
     ])
   ]
@@ -1027,6 +1069,7 @@ if (acapulcoDefaultIndex >= 0) DEFAULT_MENU[acapulcoDefaultIndex] = UPDATED_ACAP
 const MENU_KEY='k_menu_v12', ACTUAL_KEY='k_actual', LANG_KEY='k_lang', PAID_KEY='k_paid', EXTRA_FEES_KEY='k_extra_fees_v1', CHANGE_SETTLEMENT_KEY='k_change_settlement_v1';
 const PP_KEY='k_pp', INFO_KEY='k_info', AA_KEY='k_aa', HIST_KEY='k_hist', PEOPLE_KEY='k_people', CUR_KEY='k_cur', FEE_KEY='k_fee', REALPRICE_KEY='k_realprice';
 
+let previousAcapulcoMenu=null;
 let MENU = (()=>{
   let cached=null;
   try{ cached=JSON.parse(localStorage.getItem(MENU_KEY)); }catch(e){}
@@ -1034,8 +1077,9 @@ let MENU = (()=>{
     const existingIds=new Set(cached.map(s=>s&&s.id).filter(Boolean));
     DEFAULT_MENU.forEach(s=>{ if(s&&s.id&&!existingIds.has(s.id)) cached.push(JSON.parse(JSON.stringify(s))); });
     const acapulcoIndex=cached.findIndex(s=>s&&s.id==='acapulco');
-    const acapulcoMigrationKey='k_acapulco_menu_v2';
+    const acapulcoMigrationKey='k_acapulco_menu_v3';
     if(acapulcoIndex>=0&&localStorage.getItem(acapulcoMigrationKey)!=='1'){
+      previousAcapulcoMenu=JSON.parse(JSON.stringify(cached[acapulcoIndex]));
       cached[acapulcoIndex]=JSON.parse(JSON.stringify(UPDATED_ACAPULCO_MENU));
       try{
         localStorage.setItem(MENU_KEY,JSON.stringify(cached));
@@ -1081,6 +1125,53 @@ let MENU = (()=>{
   }
   return JSON.parse(JSON.stringify(DEFAULT_MENU));
 })();
+
+if(previousAcapulcoMenu){
+  const updatedAcapulcoMenu=MENU.find(store=>store.id==='acapulco');
+  const oldItemKeys=new Map();
+  previousAcapulcoMenu.groups.forEach((group,gi)=>group.items.forEach((item,ii)=>{
+    const newPosition=updatedAcapulcoMenu.groups.reduce((found,newGroup,newGi)=>{
+      if(found) return found;
+      const newIi=newGroup.items.findIndex(newItem=>newItem[0]===item[0]);
+      return newIi>=0?{gi:newGi,ii:newIi}:null;
+    },null);
+    if(newPosition) oldItemKeys.set(`${gi}#${ii}`,newPosition);
+  }));
+  const remapAcapulcoKey=key=>{
+    const match=/^acapulco#(\d+)#(\d+)(@\d+)?$/.exec(key);
+    if(!match) return key;
+    const position=oldItemKeys.get(`${match[1]}#${match[2]}`);
+    return position?`acapulco#${position.gi}#${position.ii}${match[3]||''}`:null;
+  };
+  const remapItemRecord=record=>Object.entries(record||{}).reduce((mapped,[key,value])=>{
+    const newKey=remapAcapulcoKey(key);
+    if(newKey!==null) mapped[newKey]=Number(mapped[newKey]||0)+Number(value||0);
+    return mapped;
+  },{});
+  try{
+    const storedPerPerson=JSON.parse(localStorage.getItem(PP_KEY)||'{}');
+    Object.keys(storedPerPerson).forEach(person=>{ storedPerPerson[person]=remapItemRecord(storedPerPerson[person]); });
+    localStorage.setItem(PP_KEY,JSON.stringify(storedPerPerson));
+    const storedPrices=JSON.parse(localStorage.getItem(REALPRICE_KEY)||'{}');
+    localStorage.setItem(REALPRICE_KEY,JSON.stringify(Object.entries(storedPrices).reduce((mapped,[key,value])=>{
+      const newKey=remapAcapulcoKey(key);
+      if(newKey!==null) mapped[newKey]=value;
+      return mapped;
+    },{})));
+    ['k_itemNotes','k_line_extras_v1'].forEach(storageKey=>{
+      const stored=JSON.parse(localStorage.getItem(storageKey)||'{}');
+      const remapped=Object.entries(stored).reduce((mapped,[key,value])=>{
+        const separator=key.indexOf('|');
+        const itemKey=separator>=0?key.slice(separator+1):key;
+        const newItemKey=remapAcapulcoKey(itemKey);
+        if(newItemKey!==null) mapped[separator>=0?key.slice(0,separator+1)+newItemKey:newItemKey]=value;
+        return mapped;
+      },{});
+      localStorage.setItem(storageKey,JSON.stringify(remapped));
+    });
+  }catch(e){}
+}
+
 function saveMenu(){ try{ localStorage.setItem(MENU_KEY,JSON.stringify(MENU)); }catch(e){} }
 
 let actual=localStorage.getItem(ACTUAL_KEY)||'';
@@ -1140,6 +1231,7 @@ const ITEM_NOTE_OPTS = [
 ];
 
 let editMode=false;
+let editMenuSnapshot=JSON.parse(JSON.stringify(MENU));
 let curStore=MENU[0].id;
 if(!people.length){ people=['我']; currentPerson='我'; }
 
@@ -1153,6 +1245,98 @@ function saveCur(){ try{ localStorage.setItem(CUR_KEY,currentPerson); }catch(e){
 function saveRealPrice(){ try{ localStorage.setItem(REALPRICE_KEY,JSON.stringify(realPrice)); }catch(e){} }
 function saveFee(){ try{ localStorage.setItem(FEE_KEY,fee); }catch(e){} }
 function saveExtraFees(){ try{ localStorage.setItem(EXTRA_FEES_KEY,JSON.stringify(extraFees)); }catch(e){} }
+function remapMenuItemKey(key,oldMenu,newMenu){
+  const match=/^([^#]+)#(\d+)#(\d+)(?:@(\d+))?$/.exec(key);
+  if(!match) return key;
+  const [,storeId,groupIndex,itemIndex,optionIndex]=match;
+  const oldStore=oldMenu.find(store=>store.id===storeId);
+  const newStore=newMenu.find(store=>store.id===storeId);
+  if(!oldStore) return newStore?key:null;
+  if(!newStore) return null;
+  const oldGroup=oldStore.groups[Number(groupIndex)];
+  const oldItem=oldGroup&&oldGroup.items[Number(itemIndex)];
+  if(!oldItem) return null;
+  let candidates=[];
+  newStore.groups.forEach((group,newGroupIndex)=>group.items.forEach((item,newItemIndex)=>{
+    if(item[0]===oldItem[0]) candidates.push({group,item,newGroupIndex,newItemIndex});
+  }));
+  if(candidates.length>1) candidates=candidates.filter(candidate=>candidate.group.g===oldGroup.g);
+  if(candidates.length!==1) return null;
+  const candidate=candidates[0];
+  const newKey=keyOf(storeId,candidate.newGroupIndex,candidate.newItemIndex,null);
+  if(optionIndex==null) return newKey;
+  const oldOptions=getOpts(keyOf(storeId,groupIndex,itemIndex,null),oldItem,oldGroup.g)||[];
+  const newOptions=getOpts(newKey,candidate.item,candidate.group.g)||[];
+  const oldOption=oldOptions[Number(optionIndex)];
+  if(!oldOption) return null;
+  const matchingOptions=newOptions.map((option,index)=>({option,index})).filter(entry=>entry.option.en===oldOption.en&&entry.option.zh===oldOption.zh);
+  return matchingOptions.length===1?newKey+'@'+matchingOptions[0].index:null;
+}
+function remapMenuStateRecord(record,oldMenu,newMenu,countDropped){
+  let dropped=0;
+  const mapped={};
+  Object.entries(record||{}).forEach(([key,value])=>{
+    const newKey=remapMenuItemKey(key,oldMenu,newMenu);
+    if(newKey==null){ if(countDropped) dropped+=Number(value)||0; return; }
+    mapped[newKey]=(Number(mapped[newKey])||0)+(Number(value)||0);
+  });
+  return {mapped,dropped};
+}
+function reconcileMenuState(oldMenu,newMenu){
+  let dropped=0;
+  Object.keys(perPerson).forEach(person=>{
+    const result=remapMenuStateRecord(perPerson[person],oldMenu,newMenu,true);
+    perPerson[person]=result.mapped;
+    dropped+=result.dropped;
+    if(!Object.keys(perPerson[person]).length) delete perPerson[person];
+  });
+  const prices=remapMenuStateRecord(realPrice,oldMenu,newMenu,false);
+  realPrice=prices.mapped;
+  const remapPersonKeys=record=>Object.entries(record||{}).reduce((mapped,[key,value])=>{
+    const divider=key.indexOf('|');
+    const itemKey=divider>=0?key.slice(divider+1):key;
+    const newKey=remapMenuItemKey(itemKey,oldMenu,newMenu);
+    if(newKey!=null) mapped[divider>=0?key.slice(0,divider+1)+newKey:newKey]=value;
+    return mapped;
+  },{});
+  itemNotes=remapPersonKeys(itemNotes);
+  let storedExtras={};
+  try{ storedExtras=JSON.parse(localStorage.getItem('k_line_extras_v1')||'{}'); }catch(e){}
+  const extras=remapPersonKeys(storedExtras);
+  try{ localStorage.setItem('k_line_extras_v1',JSON.stringify(extras)); }catch(e){}
+  savePP();
+  saveRealPrice();
+  saveItemNotes();
+  return dropped;
+}
+function leaveMenuEditMode(){
+  editMode=false;
+  document.body.classList.remove('editing-menu');
+  $('editbar').style.display='none';
+  $('editBtn').style.display='';
+  renderMenu();
+}
+function cancelMenuEdit(){
+  if(JSON.stringify(MENU)!==JSON.stringify(editMenuSnapshot)){
+    if(!confirm('菜单有未保存的修改，确定放弃并返回点餐吗？')) return;
+    MENU=JSON.parse(JSON.stringify(editMenuSnapshot));
+    if(!MENU.some(store=>store.id===curStore)) curStore=MENU[0].id;
+    renderStores();
+    updateHeaderStore();
+  }
+  leaveMenuEditMode();
+}
+function saveEditedMenu(returnToOrdering){
+  const dropped=reconcileMenuState(editMenuSnapshot,MENU);
+  saveMenu();
+  editMenuSnapshot=JSON.parse(JSON.stringify(MENU));
+  if(returnToOrdering) leaveMenuEditMode();
+  else renderMenu();
+  renderWho();
+  updateBottomBar();
+  updateHeaderCount();
+  toast(dropped>0?'菜单已保存；'+dropped+'份无法对应的已选菜品已移除，其余点选保留':returnToOrdering?'菜单已保存，已返回点餐':'菜单已保存，继续编辑');
+}
 function extraFeeBreakdown(){
   const allocations=new Map(), fees=[];
   let total=0;
@@ -1415,13 +1599,15 @@ function renderStores(){
   const isSearching = Boolean($('q').value.trim());
   const deskBox = $('stores');
   deskBox.innerHTML = MENU.map(s =>
-    `<button class="store-tab ${s.id === curStore && !isSearching ? 'on' : ''}" data-id="${s.id}"><span>${escHtml(s.name)}</span></button>`
+    `<button class="store-tab ${s.id === curStore && !isSearching ? 'on' : ''}" data-id="${s.id}"><span>${escHtml(s.name)}</span>${isTemporaryStore(s)?'<small class="store-temp-tag">临时</small>':''}</button>`
   ).join('');
 
   const mobBox = $('mobileStores');
   mobBox.innerHTML = MENU.map(s =>
-    `<button class="m-stab ${s.id === curStore && !isSearching ? 'on' : ''}" data-id="${s.id}">${escHtml(s.name)}</button>`
+    `<button class="m-stab ${s.id === curStore && !isSearching ? 'on' : ''}" data-id="${s.id}"><span>${escHtml(s.name)}</span>${isTemporaryStore(s)?'<small class="store-temp-tag">临时</small>':''}</button>`
   ).join('');
+  const deleteStoreButton=$('edDeleteStore');
+  if(deleteStoreButton) deleteStoreButton.style.display=editMode&&isTemporaryStore(MENU.find(store=>store.id===curStore))?'inline-flex':'none';
 
   const bindSelect = el => {
     el.onclick = () => {
@@ -1436,6 +1622,50 @@ function renderStores(){
   };
   deskBox.querySelectorAll('.store-tab').forEach(bindSelect);
   mobBox.querySelectorAll('.m-stab').forEach(bindSelect);
+}
+
+function isTemporaryStore(store){ return !!store&&(store.temporary===true||String(store.id).startsWith('custom-')); }
+
+function deleteTemporaryStore(storeId){
+  const store=MENU.find(item=>item.id===storeId);
+  if(!isTemporaryStore(store)) return;
+  if(MENU.length<=1){ toast('至少保留一家店铺'); return; }
+  if(!confirm('确定删除临时店「'+store.name+'」及其菜单和已选菜品？其他店铺和历史账单不会受影响。')) return;
+  const prefix=storeId+'#';
+  Object.keys(perPerson).forEach(person=>{
+    Object.keys(perPerson[person]||{}).forEach(key=>{ if(key.startsWith(prefix)) delete perPerson[person][key]; });
+    if(!Object.keys(perPerson[person]||{}).length) delete perPerson[person];
+  });
+  Object.keys(realPrice).forEach(key=>{ if(key.startsWith(prefix)) delete realPrice[key]; });
+  Object.keys(itemNotes).forEach(key=>{
+    const divider=key.indexOf('|');
+    if((divider>=0?key.slice(divider+1):key).startsWith(prefix)) delete itemNotes[key];
+  });
+  try{
+    const extras=JSON.parse(localStorage.getItem('k_line_extras_v1')||'{}');
+    Object.keys(extras).forEach(key=>{
+      const divider=key.indexOf('|');
+      if((divider>=0?key.slice(divider+1):key).startsWith(prefix)) delete extras[key];
+    });
+    localStorage.setItem('k_line_extras_v1',JSON.stringify(extras));
+  }catch(e){}
+  try{
+    const storedMenu=JSON.parse(localStorage.getItem(MENU_KEY)||'[]');
+    if(Array.isArray(storedMenu)) localStorage.setItem(MENU_KEY,JSON.stringify(storedMenu.filter(item=>item.id!==storeId)));
+  }catch(e){}
+  MENU=MENU.filter(item=>item.id!==storeId);
+  editMenuSnapshot=editMenuSnapshot.filter(item=>item.id!==storeId);
+  savePP();
+  saveRealPrice();
+  saveItemNotes();
+  curStore=MENU[0].id;
+  renderStores();
+  updateHeaderStore();
+  renderMenu();
+  renderWho();
+  updateBottomBar();
+  updateHeaderCount();
+  toast('临时店铺已删除；其他店铺点选已保留');
 }
 
 function updateHeaderStore(){
@@ -1509,7 +1739,7 @@ function renderEdit(){
   if(!st){ grid.innerHTML='<div class="empty">没有店</div>'; return; }
   let html='';
   st.groups.forEach((g,gi)=>{
-    html+='<div class="egroup"><div class="gh"><span>'+escHtml(g.g)+'</span><button data-additem="'+gi+'">+ 加菜</button></div>';
+    html+='<div class="egroup"><div class="gh"><input data-egroup="'+gi+'" value="'+escHtml(g.g)+'" aria-label="分类名称"><button data-additem="'+gi+'">+ 加菜</button></div>';
     g.items.forEach((it,ii)=>{
       html+='<div class="erow">'
         +'<input data-e="en" data-g="'+gi+'" data-i="'+ii+'" value="'+escHtml(it[0])+'" placeholder="English">'
@@ -1524,6 +1754,10 @@ function renderEdit(){
   html+='<div style="padding:10px 0"><button class="editbtn" id="edAddGroup">+ 加分类</button></div>';
   grid.innerHTML=html;
   const cur=MENU.find(s=>s.id===curStore);
+  grid.querySelectorAll('[data-egroup]').forEach(inp=>inp.oninput=()=>{
+    const gi=+inp.dataset.egroup;
+    if(cur.groups[gi]) cur.groups[gi].g=inp.value;
+  });
   grid.querySelectorAll('.erow input').forEach(inp=>inp.oninput=()=>{
     const gi=+inp.dataset.g, ii=+inp.dataset.i, f=inp.dataset.e;
     const it=cur.groups[gi].items[ii]; if(!it) return;
@@ -2193,9 +2427,46 @@ function openMinePicker(k,from){
 
 $('pickmask').onclick=e=>{ if(e.target.id==='pickmask') $('pickmask').classList.remove('on'); };
 $('q').addEventListener('input',()=>{ renderStores(); renderMenu(); });
-$('editBtn').onclick=()=>{ editMode=true; $('editbar').style.display='flex'; $('editBtn').style.display='none'; renderMenu(); };
-$('edExit').onclick=()=>{ editMode=false; $('editbar').style.display='none'; $('editBtn').style.display=''; renderMenu(); };
-$('edSave').onclick=()=>{ saveMenu(); if(Object.keys(merged()).length){ perPerson={}; savePP(); renderWho(); renderMenu(); updateBottomBar(); updateHeaderCount(); toast('菜单已保存 ✔ 菜品有变动，已清空当前点选，请重新点'); } else { toast('菜单已保存 ✔ 下次打开还在'); } };
+$('edAddStore').onclick=()=>{
+  $('newStoreName').value='';
+  $('newStoreSub').value='';
+  $('newStoreCategory').value='菜单';
+  $('newStoreMask').style.display='flex';
+  $('newStoreName').focus();
+};
+const closeNewStoreDialog=()=>{
+  $('newStoreMask').style.display='none';
+  $('edAddStore').focus();
+};
+$('newStoreCancel').onclick=closeNewStoreDialog;
+$('newStoreMask').onclick=e=>{ if(e.target.id==='newStoreMask') closeNewStoreDialog(); };
+$('newStoreForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('newStoreName').value.trim();
+  const subtitle=$('newStoreSub').value.trim();
+  const category=$('newStoreCategory').value.trim()||'菜单';
+  if(!name){ $('newStoreName').focus(); return; }
+  const idBase='custom-'+Date.now().toString(36);
+  let id=idBase, suffix=2;
+  while(MENU.some(store=>store.id===id)) id=idBase+'-'+suffix++;
+  MENU.push({id,name,sub:subtitle||'自定义菜单',image:'',temporary:true,groups:[{g:category,items:[]}]});
+  curStore=id;
+  $('q').value='';
+  closeNewStoreDialog();
+  renderStores();
+  renderMenu();
+  updateHeaderCount();
+  window.scrollTo({top:0,behavior:'smooth'});
+  toast('新店已添加，录入菜单后点保存');
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('newStoreMask').style.display==='flex') closeNewStoreDialog();
+});
+$('editBtn').onclick=()=>{ editMenuSnapshot=JSON.parse(JSON.stringify(MENU)); editMode=true; document.body.classList.add('editing-menu'); $('editbar').style.display='flex'; $('editBtn').style.display='none'; renderMenu(); };
+$('edExit').onclick=cancelMenuEdit;
+$('edSave').onclick=()=>saveEditedMenu(false);
+$('edSaveReturn').onclick=()=>saveEditedMenu(true);
+$('edDeleteStore').onclick=()=>deleteTemporaryStore(curStore);
 $('edExport').onclick=()=>{
   const blob=new Blob([JSON.stringify(MENU,null,1)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='menu.json'; a.click();
@@ -2204,7 +2475,7 @@ $('edExport').onclick=()=>{
 $('edImport').onclick=()=>{
   const f=document.createElement('input'); f.type='file'; f.accept='.json,application/json';
   f.onchange=()=>{ const file=f.files[0]; if(!file) return; const rd=new FileReader();
-    rd.onload=()=>{ try{ const m=JSON.parse(rd.result); if(!Array.isArray(m)||!m.length) throw 0; MENU=m; saveMenu(); renderStores(); renderEdit(); updateHeaderStore(); toast('已导入 '+m.length+' 家店 ✔'); }catch(e){ toast('导入失败：文件格式不对'); } };
+    rd.onload=()=>{ try{ const m=JSON.parse(rd.result); if(!Array.isArray(m)||!m.length) throw 0; MENU=m; saveMenu(); editMenuSnapshot=JSON.parse(JSON.stringify(MENU)); renderStores(); renderEdit(); updateHeaderStore(); toast('已导入 '+m.length+' 家店 ✔'); }catch(e){ toast('导入失败：文件格式不对'); } };
     rd.readAsText(file); };
   f.click();
 };
